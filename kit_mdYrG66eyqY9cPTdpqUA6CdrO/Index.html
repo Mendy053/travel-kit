@@ -153,7 +153,7 @@
     /* Custom styles for the header background image */
     .header-bg {
       background-image: url('bkg.jpg');
-      background-position: center center;
+      background-position: center 60%;
       background-size: cover;
       position: relative;
     }
@@ -161,7 +161,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.65));
+      background: linear-gradient(rgba(255,255,255,0.12), rgba(255,255,255,0.22));
       border-radius: inherit;
     }
     /* Logo styling */
@@ -228,14 +228,15 @@
       text-decoration: underline;
     }
     h1{
-      color: white;
-  -webkit-text-stroke: 0.5px #A89B73;
+      color: #0f2626;
+      text-shadow: 0 0 2px #fff, 0 0 6px rgba(255,255,255,0.95), 0 0 14px rgba(255,255,255,0.95), 0 0 28px rgba(255,255,255,0.85);
+  -webkit-text-stroke: 0;
     }
     @media (max-width: 600px) {
       header h1 {
         font-size: 1.8em;
-        color: white;
-  -webkit-text-stroke: 0.5px #A89B73;
+        color: #0f2626;
+  -webkit-text-stroke: 0;
       }
       main {
         padding: 1em;
