@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:title" content="יפן ותאילנד 2027" />
+  <meta property="og:description" content="יפן ותאילנד 2027 - יותם, ישי, שלומי, אבישלום ויהודה" />
+  <meta property="og:image" content="bkg.jpg" />
+  <title>קיט טיול | יפן ותאילנד 2027 - יותם, ישי, שלומי, אבישלום ויהודה</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Google Fonts - Varela Round for Hebrew */
+    @import url('https://fonts.googleapis.com/css2?family=Varela+Round&display=swap');
+    body {
+      font-family: 'Varela Round', sans-serif;
+      /* Default text direction for Hebrew */
+      direction: rtl;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+    }
+    /* Selection allowed only on titles/names/addresses - not on descriptive body text */
+    h1, h2, h3, h4, strong, .font-bold, .font-semibold, .copyable {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      user-select: text;
+    }
+
+    /* Loading Screen Styles */
+    .loading-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+    }
+
+    .loading-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      position: absolute;
+      top: 55%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .loading-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loading-logo {
+      position: fixed;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background-color: #A89B73;
+      padding: 3px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      z-index: 10000;
+      transition: all 1.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+    }
+
+    .loading-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .loading-logo.animating {
+      top: 20px;
+      left: 5%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 80px;
+      padding: 1.5px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    .loading-logo.fade-out {
+      opacity: 0;
+      transition: opacity 0.3s ease-out;
+    }
+
+    .loading-bar-container {
+      width: 200px;
+      height: 4px;
+      background-color: #e0e0e0;
+      border-radius: 2px;
+      overflow: visible;
+      margin-bottom: 30px;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    .loading-bar {
+      height: 100%;
+      background: transparent;
+      border-radius: 2px;
+      width: 100%;
+    }
+
+    .loading-plane {
+      position: absolute;
+      top: -8px;
+      right: 200px;
+      color: #A89B73;
+      font-size: 16px;
+      animation: plane-move var(--loading-duration, 3s) linear forwards;
+    }
+
+    @keyframes plane-move {
+      from {
+        right: 200px;
+      }
+      to {
+        right: -5px;
+      }
+    }
+
+    .loading-text {
+      color: #666;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    /* Main content - hidden initially */
+    .main-content {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease-out;
+    }
+
+    .main-content.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom styles for the header background image */
+    .header-bg {
+      background-image: url('bkg.jpg');
+      background-position: center center;
+      background-size: cover;
+      position: relative;
+    }
+    .header-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.65));
+      border-radius: inherit;
+    }
+    /* Logo styling */
+    .logo-container {
+      position: absolute;
+      top: 20px;
+      left: 5%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background-color: #A89B73;
+      padding: 1.5px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      margin-bottom: 200px;
+      opacity: 0;
+      transition: opacity 0.3s ease-in;
+    }
+
+    .logo-container.visible {
+      opacity: 1;
+    }
+    .logo-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+    /* Contact info styling */
+    .contact-info {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background-color: rgba(0,0,0,0.45);
+      color: white;
+      padding: 5px 15px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    /* Keyframe animation for fade-in effect */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.7s ease-in-out;
+    }
+    /* Custom styles from the user's provided HTML */
+    .tag {
+      display: inline-block;
+      background: #e1f5fe;
+      color: #0277bd;
+      padding: 0.2em 0.6em;
+      border-radius: 6px;
+      font-size: 0.85em;
+      margin-right: 0.5em; /* Adjusted for RTL */
+    }
+    a {
+      color: #007b9e;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    h1{
+      color: white;
+  -webkit-text-stroke: 0.5px #A89B73;
+    }
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.8em;
+        color: white;
+  -webkit-text-stroke: 0.5px #A89B73;
+      }
+      main {
+        padding: 1em;
+      }
+      .logo-container {
+        width: 60px;
+        height: 60px;
+        top: 15px;
+        left: 50%;
+      }
+      .contact-info {
+        font-size: 12px;
+        bottom: 15px;
+        right: 15px;
+        padding: 4px 12px;
+      }
+      .loading-logo {
+        width: 120px;
+        height: 120px;
+        top: 35%;
+      }
+      .loading-logo.animating {
+        width: 60px;
+        height: 60px;
+        top: 15px;
+        left: 50%;
+      }
+      .loading-content {
+        top: 50%;
+        gap: 8px;
+      }
+    }
+
+    /* AI Disclaimer Modal */
+    .ai-disclaimer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.55);
+      z-index: 10001;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+    }
+    .ai-disclaimer-overlay.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+    .ai-disclaimer-box {
+      background: white;
+      border-radius: 16px;
+      padding: 28px 24px;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .ai-disclaimer-icon {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    .ai-disclaimer-text {
+      font-size: 16px;
+      color: #333;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .ai-disclaimer-button {
+      background-color: #756c50;
+      color: white;
+      border: none;
+      padding: 10px 32px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: 'Varela Round', sans-serif;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    .ai-disclaimer-button:hover {
+      background-color: #645d45;
+    }
+
+    /* Copy-to-clipboard fields */
+    .copyable {
+      cursor: pointer;
+      border-bottom: 1px dashed #0e7490;
+      border-radius: 3px;
+      transition: background-color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .copyable:hover, .copyable:focus {
+      background-color: rgba(14, 116, 144, 0.1);
+      outline: none;
+    }
+    .copyable:active {
+      background-color: rgba(14, 116, 144, 0.2);
+    }
+    .copyable svg {
+      flex-shrink: 0;
+      opacity: 0.6;
+    }
+    #copyToast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1f2937;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 10060;
+    }
+    #copyToast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Discourage casual saving/copying of images */
+    img {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      user-drag: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* Hints that a wide table can be scrolled sideways on narrow screens */
+    @keyframes tableScrollHint {
+      0%, 100% { transform: translateX(0); opacity: 0.5; }
+      50% { transform: translateX(8px); opacity: 1; }
+    }
+    .table-scroll-hint {
+      display: none;
+      text-align: center;
+      color: #0e7490;
+      font-size: 20px;
+      min-height: 20px;
+      margin-top: 2px;
+      animation: tableScrollHint 1.3s ease-in-out infinite;
+    }
+    @media (max-width: 640px) {
+      .table-scroll-hint { display: block; }
+    }
+    /* Floating quick-navigation menu (shown once the header image scrolls out of view) */
+    #sectionNavToggle {
+      position: fixed; top: 16px; left: 16px; z-index: 10050;
+      width: 52px; height: 52px; border-radius: 50%;
+      background-color: #1b3a3a; color: #d9be93; border: 2px solid #a08050;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      font-size: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      padding: 0;
+      transition: opacity 0.2s ease-in-out, background-color 0.2s;
+    }
+    #sectionNavToggle[hidden] { display: none; }
+    #sectionNavToggle:hover, #sectionNavToggle:focus { background-color: #142d2d; outline: 3px solid #a08050; outline-offset: 2px; }
+    #sectionNavPanel {
+      position: fixed; top: 78px; left: 16px; z-index: 10050;
+      width: 280px; max-width: calc(100vw - 32px); max-height: calc(100vh - 100px); overflow-y: auto;
+      background: #fff; border-radius: 14px; box-shadow: 0 10px 34px rgba(0,0,0,0.35);
+      border-top: 4px solid #a08050;
+      padding: 20px 16px 16px; display: none; direction: rtl;
+      font-family: 'Varela Round', sans-serif; color: #1f2937;
+    }
+    #sectionNavPanel.open { display: block; }
+    #sectionNavPanel h2 { font-size: 18px; font-weight: bold; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #e5e7eb; color: #1b3a3a; }
+    .section-nav-link {
+      display: block; width: 100%; text-align: right; padding: 11px 14px; margin-bottom: 8px;
+      background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 10px;
+      cursor: pointer; font-size: 15px; color: #1f2937; font-family: inherit;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .section-nav-link:hover, .section-nav-link:focus { background: #1b3a3a; color: #d9be93; border-color: #1b3a3a; outline: 2px solid #a08050; outline-offset: 1px; }
+    #sectionNavClose {
+      position: absolute; top: 10px; left: 10px; background: none; border: none;
+      font-size: 18px; line-height: 1; cursor: pointer; color: #6b7280; padding: 6px; border-radius: 6px;
+    }
+    #sectionNavClose:hover, #sectionNavClose:focus { color: #1f2937; background: #f3f4f6; outline: 2px solid #0e7490; }
+  </style>
+  <style id="a11y-styles">
+    #a11y-toggle {
+      position: fixed; bottom: 16px; left: 16px; z-index: 10050;
+      width: 52px; height: 52px; border-radius: 50%;
+      background-color: #756c50; color: #fff; border: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      font-size: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      padding: 0;
+    }
+    #a11y-toggle:hover, #a11y-toggle:focus { background-color: #645d45; outline: 3px solid #0e7490; outline-offset: 2px; }
+    #a11y-panel {
+      position: fixed; bottom: 78px; left: 16px; z-index: 10050;
+      width: 280px; max-width: calc(100vw - 32px);
+      background: #fff; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+      padding: 18px 16px 16px; display: none; direction: rtl;
+      font-family: 'Varela Round', sans-serif; color: #1f2937;
+    }
+    #a11y-panel.open { display: block; }
+    #a11y-panel h2 { font-size: 18px; font-weight: bold; margin-bottom: 12px; color: #0e7490; }
+    .a11y-btn {
+      display: flex; align-items: center; gap: 8px; width: 100%;
+      text-align: right; padding: 10px 12px; margin-bottom: 8px;
+      background: #f3f4f6; border: 1px solid #d1d5db; border-radius: 8px;
+      cursor: pointer; font-size: 15px; color: #1f2937; font-family: inherit;
+    }
+    .a11y-btn:hover, .a11y-btn:focus { background: #e5e7eb; outline: 2px solid #0e7490; }
+    .a11y-btn[aria-pressed="true"] { background: #5c5540; color: #fff; border-color: #5c5540; }
+    .a11y-btn[aria-pressed="true"]:hover, .a11y-btn[aria-pressed="true"]:focus { background: #46402f; }
+    #a11y-close {
+      position: absolute; top: 10px; left: 10px; background: none; border: none;
+      font-size: 18px; line-height: 1; cursor: pointer; color: #6b7280; padding: 6px;
+    }
+    #a11y-close:hover, #a11y-close:focus { color: #1f2937; outline: 2px solid #0e7490; }
+    .a11y-statement-link { text-align: center; justify-content: center; text-decoration: none !important; }
+
+    html.a11y-fs-2 { font-size: 112.5%; }
+    html.a11y-fs-3 { font-size: 125%; }
+    html.a11y-fs-4 { font-size: 137.5%; }
+
+    html.a11y-contrast body,
+    html.a11y-contrast body :not(#a11y-toggle):not(#a11y-toggle *):not(#a11y-panel):not(#a11y-panel *) {
+      background-color: #000 !important;
+      background-image: none !important;
+      color: #fff !important;
+      border-color: #555 !important;
+    }
+    html.a11y-contrast body a:not(#a11y-panel a) { color: #ffeb3b !important; }
+    html.a11y-contrast body img:not(#a11y-panel img) { filter: grayscale(1) contrast(1.2); }
+
+    html.a11y-links a:not(#a11y-panel a) {
+      text-decoration: underline !important;
+      font-weight: bold !important;
+      background-color: #fff59d !important;
+      color: #000 !important;
+    }
+
+    html.a11y-no-motion *, html.a11y-no-motion *::before, html.a11y-no-motion *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  </style>
+</head>
+<body class="bg-blue-50 text-gray-800 antialiased">
+  <!-- Accessibility Toolbar (IS 5568 / WCAG 2.1 AA) -->
+  <button id="a11y-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="a11y-panel" aria-label="תפריט נגישות" title="תפריט נגישות"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="7.2" r="1.9"/><path d="M12 9.6c-2.7 0-5.9.6-5.9 2.2 0 .6.5 1 1.1 1 1-.1 2.3-.5 3.3-.6l-.6 2.3-3 3.4c-.4.5-.4 1.2.1 1.6.5.4 1.2.4 1.6-.1l2.4-2.8h1.9l2.4 2.8c.4.5 1.1.5 1.6.1.5-.4.5-1.1.1-1.6l-3-3.4-.6-2.3c1 .1 2.3.5 3.3.6.6 0 1.1-.4 1.1-1 0-1.6-3.2-2.2-5.9-2.2z"/></svg></button>
+  <div id="a11y-panel" role="dialog" aria-label="אפשרויות נגישות">
+    <button id="a11y-close" type="button" aria-label="סגירת תפריט נגישות">✕</button>
+    <h2>נגישות</h2>
+    <button class="a11y-btn" id="a11y-inc-font" type="button" aria-pressed="false">א+ הגדלת טקסט</button>
+    <button class="a11y-btn" id="a11y-dec-font" type="button" aria-pressed="false">א- הקטנת טקסט</button>
+    <button class="a11y-btn" id="a11y-contrast" type="button" aria-pressed="false">◐ ניגודיות גבוהה</button>
+    <button class="a11y-btn" id="a11y-links" type="button" aria-pressed="false">🔗 הדגשת קישורים</button>
+    <button class="a11y-btn" id="a11y-motion" type="button" aria-pressed="false">⏸ עצירת אנימציות</button>
+    <button class="a11y-btn" id="a11y-reset" type="button" aria-pressed="false">↺ איפוס הגדרות</button>
+    <a href="accessibility-statement.html" class="a11y-btn a11y-statement-link">📄 הצהרת נגישות</a>
+  </div>
+  <script>
+  (function() {
+    var html = document.documentElement;
+    var fsLevel = 1;
+    var STORAGE_KEY = 'a11yPrefs';
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          fsLevel: fsLevel,
+          contrast: html.classList.contains('a11y-contrast'),
+          links: html.classList.contains('a11y-links'),
+          motion: html.classList.contains('a11y-no-motion')
+        }));
+      } catch (e) {}
+    }
+
+    function applyFontSize() {
+      html.classList.remove('a11y-fs-2', 'a11y-fs-3', 'a11y-fs-4');
+      if (fsLevel > 1) html.classList.add('a11y-fs-' + fsLevel);
+    }
+
+    function updatePressed(id, state) {
+      var btn = document.getElementById(id);
+      if (btn) btn.setAttribute('aria-pressed', state ? 'true' : 'false');
+    }
+
+    function loadState() {
+      try {
+        var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        fsLevel = saved.fsLevel || 1;
+        applyFontSize();
+        if (saved.contrast) { html.classList.add('a11y-contrast'); updatePressed('a11y-contrast', true); }
+        if (saved.links) { html.classList.add('a11y-links'); updatePressed('a11y-links', true); }
+        if (saved.motion) { html.classList.add('a11y-no-motion'); updatePressed('a11y-motion', true); }
+      } catch (e) {}
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      var toggleBtn = document.getElementById('a11y-toggle');
+      var panel = document.getElementById('a11y-panel');
+      var closeBtn = document.getElementById('a11y-close');
+
+      loadState();
+
+      function openPanel() {
+        panel.classList.add('open');
+        toggleBtn.setAttribute('aria-expanded', 'true');
+        closeBtn.focus();
+      }
+      function closePanel() {
+        panel.classList.remove('open');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        toggleBtn.focus();
+      }
+
+      toggleBtn.addEventListener('click', function() {
+        if (panel.classList.contains('open')) closePanel(); else openPanel();
+      });
+      closeBtn.addEventListener('click', closePanel);
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && panel.classList.contains('open')) closePanel();
+      });
+
+      document.getElementById('a11y-inc-font').addEventListener('click', function() {
+        fsLevel = Math.min(fsLevel + 1, 4);
+        applyFontSize();
+        saveState();
+      });
+      document.getElementById('a11y-dec-font').addEventListener('click', function() {
+        fsLevel = Math.max(fsLevel - 1, 1);
+        applyFontSize();
+        saveState();
+      });
+      document.getElementById('a11y-contrast').addEventListener('click', function() {
+        var active = html.classList.toggle('a11y-contrast');
+        updatePressed('a11y-contrast', active);
+        saveState();
+      });
+      document.getElementById('a11y-links').addEventListener('click', function() {
+        var active = html.classList.toggle('a11y-links');
+        updatePressed('a11y-links', active);
+        saveState();
+      });
+      document.getElementById('a11y-motion').addEventListener('click', function() {
+        var active = html.classList.toggle('a11y-no-motion');
+        updatePressed('a11y-motion', active);
+        saveState();
+      });
+      document.getElementById('a11y-reset').addEventListener('click', function() {
+        fsLevel = 1;
+        applyFontSize();
+        html.classList.remove('a11y-contrast', 'a11y-links', 'a11y-no-motion');
+        updatePressed('a11y-contrast', false);
+        updatePressed('a11y-links', false);
+        updatePressed('a11y-motion', false);
+        saveState();
+      });
+    });
+  })();
+  </script>
+  <!-- End Accessibility Toolbar -->
+
+  <!-- Floating quick-navigation menu -->
+  <button id="sectionNavToggle" type="button" hidden aria-haspopup="true" aria-expanded="false" aria-controls="sectionNavPanel" aria-label="ניווט מהיר בין הסעיפים" title="ניווט מהיר"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+  <div id="sectionNavPanel" role="dialog" aria-label="ניווט מהיר בין הסעיפים">
+    <button id="sectionNavClose" type="button" aria-label="סגירת תפריט הניווט">✕</button>
+    <h2>ניווט מהיר</h2>
+    <nav id="sectionNavList"></nav>
+  </div>
+  <script>
+  (function() {
+    document.addEventListener('DOMContentLoaded', function() {
+      var toggleBtn = document.getElementById('sectionNavToggle');
+      var panel = document.getElementById('sectionNavPanel');
+      var closeBtn = document.getElementById('sectionNavClose');
+      var listEl = document.getElementById('sectionNavList');
+      var header = document.querySelector('.header-bg');
+      if (!toggleBtn || !panel || !closeBtn || !listEl) return;
+
+      var sections = document.querySelectorAll('main > section');
+      sections.forEach(function(sec, idx) {
+        var heading = sec.querySelector('h2, h3');
+        if (!heading) return;
+        if (!sec.id) sec.id = 'section-nav-' + idx;
+        var link = document.createElement('button');
+        link.type = 'button';
+        link.className = 'section-nav-link';
+        link.textContent = heading.textContent.trim();
+        link.addEventListener('click', function() {
+          var noMotion = document.documentElement.classList.contains('a11y-no-motion');
+          sec.scrollIntoView({ behavior: noMotion ? 'auto' : 'smooth', block: 'start' });
+          closePanel();
+        });
+        listEl.appendChild(link);
+      });
+
+      function openPanel() {
+        panel.classList.add('open');
+        toggleBtn.setAttribute('aria-expanded', 'true');
+        closeBtn.focus();
+      }
+      function closePanel() {
+        panel.classList.remove('open');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      toggleBtn.addEventListener('click', function() {
+        if (panel.classList.contains('open')) closePanel(); else openPanel();
+      });
+      closeBtn.addEventListener('click', closePanel);
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && panel.classList.contains('open')) { closePanel(); toggleBtn.focus(); }
+      });
+      document.addEventListener('click', function(e) {
+        if (!panel.classList.contains('open')) return;
+        if (panel.contains(e.target) || toggleBtn.contains(e.target)) return;
+        closePanel();
+      });
+
+      if (header && 'IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              toggleBtn.setAttribute('hidden', '');
+              closePanel();
+            } else {
+              toggleBtn.removeAttribute('hidden');
+            }
+          });
+        }, { threshold: 0 });
+        observer.observe(header);
+      }
+    });
+  })();
+  </script>
+
+  <!-- Copy-to-clipboard for addresses / PNR / flight numbers etc. -->
+  <div id="copyToast" role="status" aria-live="polite"></div>
+  <script>
+  (function() {
+    var toast = document.getElementById('copyToast');
+    var toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { toast.classList.remove('show'); }, 2000);
+    }
+    function copyValue(el) {
+      var text = el.getAttribute('data-copy') || el.textContent.trim();
+      function done(ok) {
+        showToast(ok ? 'הועתק ללוח: ' + text : 'לא ניתן להעתיק');
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() { done(true); }, function() { done(false); });
+      } else {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          done(true);
+        } catch (e) {
+          done(false);
+        }
+      }
+    }
+    document.addEventListener('click', function(e) {
+      var el = e.target.closest('.copyable');
+      if (el) copyValue(el);
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var el = e.target.closest('.copyable');
+      if (el) { e.preventDefault(); copyValue(el); }
+    });
+
+    // Discourage casual saving/copying of images
+    document.addEventListener('contextmenu', function(e) {
+      if (e.target.tagName === 'IMG') e.preventDefault();
+    });
+    document.addEventListener('dragstart', function(e) {
+      if (e.target.tagName === 'IMG') e.preventDefault();
+    });
+  })();
+  </script>
+
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-content">
+      <div class="loading-bar-container">
+        <div class="loading-bar" id="loadingBar"></div>
+        <div class="loading-plane" id="loadingPlane">
+          <i class="fas fa-plane"></i>
+        </div>
+      </div>
+      <div class="loading-text">תכינו דרכונים...</div>
+    </div>
+  </div>
+
+  <!-- Loading Logo (separate from loading screen) -->
+  <div class="loading-logo" id="loadingLogo">
+    <img src="logo.jpg" alt="לוגו">
+  </div>
+
+  <!-- AI Disclaimer Modal -->
+  <div class="ai-disclaimer-overlay" id="aiDisclaimerOverlay">
+    <div class="ai-disclaimer-box">
+      <div class="ai-disclaimer-icon">⚠️</div>
+      <div class="ai-disclaimer-text">המידע בדף זה הופק בסיוע בינה מלאכותית ועשוי להכיל אי-דיוקים. יש לוודא מול הקבצים המקוריים שהתקבלו בסגירת הטיול, הספקים או H.O Travel.</div>
+      <button class="ai-disclaimer-button" id="aiDisclaimerConfirm">הבנתי</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content" id="mainContent">
+    <header class="header-bg h-72 flex items-center justify-center text-center text-white shadow-lg rounded-b-xl">
+      <div class="logo-container">
+        <img src="logo.jpg" alt="לוגו">
+      </div>
+      <div class="contact-info">
+        הודיה אוריאן • 054-8792582
+      </div>
+      <h1 class="text-4xl md:text-5xl font-bold drop-shadow-lg">יפן ותאילנד 2027 </br>יותם, ישי, שלומי, אבישלום ויהודה</h1>
+    </header>
+
+    <main class="p-4 md:p-8 max-w-4xl mx-auto">
+
+    <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
+      <h2 class="text-3xl font-bold text-cyan-700 mb-6 flex items-center">
+        <span class="ml-2">🗺️</span> סיכום הטיול
+      </h2>
+      <p class="text-lg mb-3">טיול של 31 יום, 5 בינואר עד 4 בפברואר 2027: שבוע בטוקיו, ואחריו צפון תאילנד, קו סמוי ופוקט.</p>
+      <h3 class="text-xl font-semibold mb-2">נוסעים</h3>
+      <ul class="list-disc pr-6 space-y-1 text-lg mb-4">
+        <li><strong>יותם דוד</strong></li>
+        <li><strong>ישי חיון</strong></li>
+        <li><strong>שלומי יצחק דוד</strong></li>
+        <li><strong>אבישלום ישראל דרי</strong></li>
+        <li><strong>יהודה בלס</strong></li>
+      </ul>
+      <div class="overflow-x-auto mt-2">
+          <table class="min-w-full text-right text-sm">
+            <thead>
+              <tr class="bg-gray-100"><th class="px-3 py-2">תאריכים</th><th class="px-3 py-2">יעד</th><th class="px-3 py-2">לינה</th><th class="px-3 py-2">לילות</th></tr>
+            </thead>
+            <tbody>
+              <tr class="border-t"><td class="px-3 py-2">05/01</td><td class="px-3 py-2">טיסה ת״א – דובאי – טוקיו</td><td class="px-3 py-2">במטוס</td><td class="px-3 py-2">1</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">06/01–13/01</td><td class="px-3 py-2">טוקיו, יפן</td><td class="px-3 py-2">Smile Hotel Shinagawa Sengakuji Ekimae</td><td class="px-3 py-2">7</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">13/01–14/01</td><td class="px-3 py-2">בנגקוק (המתנה בשדה)</td><td class="px-3 py-2">שדה התעופה סוברנבהומי</td><td class="px-3 py-2">1</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">14/01–17/01</td><td class="px-3 py-2">צ׳יאנג מאי</td><td class="px-3 py-2">Melia Chiang Mai</td><td class="px-3 py-2">3</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">17/01–19/01</td><td class="px-3 py-2">פאי</td><td class="px-3 py-2">Yoma Hotel Pai</td><td class="px-3 py-2">2</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">19/01–20/01</td><td class="px-3 py-2">צ׳יאנג מאי</td><td class="px-3 py-2">Le Bis Hotel</td><td class="px-3 py-2">1</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">20/01–21/01</td><td class="px-3 py-2">בנגקוק (המתנה בשדה)</td><td class="px-3 py-2">שדה התעופה סוברנבהומי</td><td class="px-3 py-2">1</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">21/01–28/01</td><td class="px-3 py-2">קו סמוי</td><td class="px-3 py-2">Le Murraya Boutique Hotel</td><td class="px-3 py-2">7</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">28/01–04/02</td><td class="px-3 py-2">פוקט (פטונג)</td><td class="px-3 py-2">The Charm Resort Phuket</td><td class="px-3 py-2">7</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">04/02</td><td class="px-3 py-2">טיסה פוקט – דובאי – ת״א</td><td class="px-3 py-2">–</td><td class="px-3 py-2">–</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-scroll-hint" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+    </section>
+
+    <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
+      <h2 class="text-3xl font-bold text-cyan-700 mb-6 flex items-center">
+        <span class="ml-2">📆</span> מסלול יום אחר יום
+      </h2>
+      <div class="overflow-x-auto mt-2">
+          <table class="min-w-full text-right text-sm">
+            <thead>
+              <tr class="bg-gray-100"><th class="px-3 py-2">תאריך</th><th class="px-3 py-2">יום</th><th class="px-3 py-2">מקום</th><th class="px-3 py-2">מה קורה</th></tr>
+            </thead>
+            <tbody>
+              <tr class="border-t"><td class="px-3 py-2">05/01</td><td class="px-3 py-2">שלישי</td><td class="px-3 py-2">נתב״ג</td><td class="px-3 py-2">המראה 15:10 לדובאי, המשך בלילה לטוקיו</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">06/01</td><td class="px-3 py-2">רביעי</td><td class="px-3 py-2">טוקיו</td><td class="px-3 py-2">נחיתה בנריטה 13:10, נסיעה למלון (צ׳ק־אין מ־15:00)</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">07/01–08/01</td><td class="px-3 py-2">חמישי–שישי</td><td class="px-3 py-2">טוקיו</td><td class="px-3 py-2">ימים חופשיים; ביום שישי הכנות לשבת</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">09/01</td><td class="px-3 py-2">שבת</td><td class="px-3 py-2">טוקיו</td><td class="px-3 py-2">שבת</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">10/01–12/01</td><td class="px-3 py-2">ראשון–שלישי</td><td class="px-3 py-2">טוקיו</td><td class="px-3 py-2">ימים חופשיים</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">13/01</td><td class="px-3 py-2">רביעי</td><td class="px-3 py-2">טוקיו ← בנגקוק</td><td class="px-3 py-2">צ׳ק־אאוט עד 10:00, המראה מנריטה 18:30, נחיתה בבנגקוק 23:55</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">14/01</td><td class="px-3 py-2">חמישי</td><td class="px-3 py-2">בנגקוק ← צ׳יאנג מאי</td><td class="px-3 py-2">המראה 06:30, נחיתה 07:50; מלון Melia</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">15/01</td><td class="px-3 py-2">שישי</td><td class="px-3 py-2">צ׳יאנג מאי</td><td class="px-3 py-2">יום חופשי והכנות לשבת</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">16/01</td><td class="px-3 py-2">שבת</td><td class="px-3 py-2">צ׳יאנג מאי</td><td class="px-3 py-2">שבת</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">17/01</td><td class="px-3 py-2">ראשון</td><td class="px-3 py-2">צ׳יאנג מאי ← פאי</td><td class="px-3 py-2">יום 1 בטיול הכשר לפאי: איסוף מהמלון ב־09:00, חוות סחלבים, אומגות, מפלי בואה טונג, גשר הזיכרון; לינה ב־Yoma</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">18/01</td><td class="px-3 py-2">שני</td><td class="px-3 py-2">פאי</td><td class="px-3 py-2">יום 2 בטיול: הכפר הסיני, תצפית וטעימות תה, גשר במבוק, פאי קניון, מעיינות חמים; לינה ב־Yoma</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">19/01</td><td class="px-3 py-2">שלישי</td><td class="px-3 py-2">פאי ← צ׳יאנג מאי</td><td class="px-3 py-2">יום 3 בטיול: חוות פילים, רפטינג, כפר ארוכות הצוואר; חזרה לצ׳יאנג מאי ב־18:30, מלון Le Bis</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">20/01</td><td class="px-3 py-2">רביעי</td><td class="px-3 py-2">צ׳יאנג מאי ← בנגקוק</td><td class="px-3 py-2">צ׳ק־אאוט עד 12:00, המראה 22:35, נחיתה 23:55; לילה בשדה</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">21/01</td><td class="px-3 py-2">חמישי</td><td class="px-3 py-2">בנגקוק ← קו סמוי</td><td class="px-3 py-2">המראה 05:50, נחיתה 06:55; צ׳ק־אין במלון מ־14:00</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">22/01</td><td class="px-3 py-2">שישי</td><td class="px-3 py-2">קו סמוי</td><td class="px-3 py-2">הכנות לשבת</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">23/01</td><td class="px-3 py-2">שבת</td><td class="px-3 py-2">קו סמוי</td><td class="px-3 py-2">שבת</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">24/01–27/01</td><td class="px-3 py-2">ראשון–רביעי</td><td class="px-3 py-2">קו סמוי</td><td class="px-3 py-2">ימים חופשיים</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">28/01</td><td class="px-3 py-2">חמישי</td><td class="px-3 py-2">קו סמוי ← פוקט</td><td class="px-3 py-2">טיסה לפוקט (שתי טיסות נפרדות - ראו בפרק טיסות הפנים), צ׳ק־אין מ־15:00</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">29/01</td><td class="px-3 py-2">שישי</td><td class="px-3 py-2">פוקט</td><td class="px-3 py-2">הכנות לשבת</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">30/01</td><td class="px-3 py-2">שבת</td><td class="px-3 py-2">פוקט</td><td class="px-3 py-2">שבת</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">31/01–03/02</td><td class="px-3 py-2">ראשון–רביעי</td><td class="px-3 py-2">פוקט</td><td class="px-3 py-2">ימים חופשיים: טיול איים, פארקים ומסאז׳</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">04/02</td><td class="px-3 py-2">חמישי</td><td class="px-3 py-2">פוקט ← תל אביב</td><td class="px-3 py-2">המראה 09:20 לדובאי, נחיתה בנתב״ג 16:50</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-scroll-hint" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+    </section>
+
+    <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
+      <h2 class="text-3xl font-bold text-cyan-700 mb-6 flex items-center">
+        <span class="ml-2">🐘</span> טיול כשר לפאי – 3 ימים (17/01–19/01)
+      </h2>
+      <p class="text-lg mb-2">טיול מאורגן עם איסוף ב־09:00 מהמלון בצ׳יאנג מאי ביום הראשון, וחזרה לצ׳יאנג מאי ב־18:30 ביום השלישי.</p>
+      <p class="text-lg mb-3"><strong>כלול במחיר:</strong> ואן VIP, מדריך דובר אנגלית (לפעמים גם עברית, בלי התחייבות), שף צמוד שמבשל אוכל כשר טרי (אפשר גם תפריט תאילנדי כשר), ולינה במלון 4 כוכבים Yoma Pai.</p>
+      <div class="overflow-x-auto mt-2">
+          <table class="min-w-full text-right text-sm">
+            <thead>
+              <tr class="bg-gray-100"><th class="px-3 py-2">יום</th><th class="px-3 py-2">תאריך</th><th class="px-3 py-2">מסלול</th><th class="px-3 py-2">ארוחות</th></tr>
+            </thead>
+            <tbody>
+              <tr class="border-t"><td class="px-3 py-2">1</td><td class="px-3 py-2">17/01, ראשון</td><td class="px-3 py-2">חוות סחלבים · אומגות (10 תחנות) · מפלי אבן הגיר בואה טונג · זמן לארוחת צהריים · גשר הזיכרון</td><td class="px-3 py-2">פירות בצהריים, ארוחת ערב</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">2</td><td class="px-3 py-2">18/01, שני</td><td class="px-3 py-2">ביקור בכפר הסיני · תצפית וטעימות תה · גשר במבוק · פאי קניון · מעיינות חמים</td><td class="px-3 py-2">ארוחת בוקר, פירות בצהריים, ארוחת ערב בשרית</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">3</td><td class="px-3 py-2">19/01, שלישי</td><td class="px-3 py-2">חווה לטיפול בפילים · רפטינג · כפר ארוכות הצוואר · חזרה לצ׳יאנג מאי ב־18:30</td><td class="px-3 py-2">ארוחת בוקר, פירות בצהריים</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-scroll-hint" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+      <p class="text-base mt-3"><strong>כדאי לקחת לטיול:</strong> בגדי החלפה ונעלי מים לרפטינג ולמפלים, בגד ים למעיינות החמים, וסוודר לערבים ולבקרים, שקרירים בפאי בינואר.</p>
+    </section>
+
+    <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
+      <h2 class="text-3xl font-bold text-cyan-700 mb-6 flex items-center">
+        <span class="ml-2">✈️</span> טיסות בינלאומיות – Emirates
+      </h2>
+      <p class="text-base mb-2">מופעל חלקית ע״י flydubai. כל הזמנים לפי שעון מקומי. מומלץ להגיע לשדה כ־3 שעות לפני ההמראה ולבדוק את זמני הטיסה 24 שעות מראש.</p>
+      <div class="overflow-x-auto mt-2">
+          <table class="min-w-full text-right text-sm">
+            <thead>
+              <tr class="bg-gray-100"><th class="px-3 py-2">תאריך</th><th class="px-3 py-2">טיסה</th><th class="px-3 py-2">מסלול</th><th class="px-3 py-2">המראה</th><th class="px-3 py-2">נחיתה</th></tr>
+            </thead>
+            <tbody>
+              <tr class="border-t"><td class="px-3 py-2">05/01</td><td class="px-3 py-2"><span class="copyable" role="button" tabindex="0" aria-label="העתק מספר טיסה ללוח">EK2449<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td><td class="px-3 py-2">תל אביב (TLV, טרמינל 3) ← דובאי (DXB, טרמינל 3)</td><td class="px-3 py-2">15:10</td><td class="px-3 py-2">21:00</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">05/01</td><td class="px-3 py-2"><span class="copyable" role="button" tabindex="0" aria-label="העתק מספר טיסה ללוח">EK320<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td><td class="px-3 py-2">דובאי (DXB, טרמינל 3) ← טוקיו נריטה (NRT, טרמינל 2)</td><td class="px-3 py-2">22:45</td><td class="px-3 py-2">13:10 (06/01)</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">04/02</td><td class="px-3 py-2"><span class="copyable" role="button" tabindex="0" aria-label="העתק מספר טיסה ללוח">EK391<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td><td class="px-3 py-2">פוקט (HKT) ← דובאי (DXB, טרמינל 3)</td><td class="px-3 py-2">09:20</td><td class="px-3 py-2">12:55</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">04/02</td><td class="px-3 py-2"><span class="copyable" role="button" tabindex="0" aria-label="העתק מספר טיסה ללוח">EK2470<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td><td class="px-3 py-2">דובאי (DXB, טרמינל 3) ← תל אביב (TLV, טרמינל 3)</td><td class="px-3 py-2">14:35</td><td class="px-3 py-2">16:50</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-scroll-hint" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+      <div class="overflow-x-auto mt-2">
+          <table class="min-w-full text-right text-sm">
+            <thead>
+              <tr class="bg-gray-100"><th class="px-3 py-2">הזמנה</th><th class="px-3 py-2">PNR</th><th class="px-3 py-2">נוסעים</th></tr>
+            </thead>
+            <tbody>
+              <tr class="border-t"><td class="px-3 py-2"><span class="copyable" role="button" tabindex="0" aria-label="העתק מספר הזמנה ללוח">945892<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td><td class="px-3 py-2"><span class="copyable" role="button" tabindex="0" aria-label="העתק PNR ללוח">I8WSJW<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td><td class="px-3 py-2">יותם דוד, יהודה בלס, ישי חיון</td></tr>
+              <tr class="border-t"><td class="px-3 py-2"><span class="copyable" role="button" tabindex="0" aria-label="העתק מספר הזמנה ללוח">949272<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td><td class="px-3 py-2"><span class="copyable" role="button" tabindex="0" aria-label="העתק PNR ללוח">QNXUGB<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td><td class="px-3 py-2">אבישלום ישראל דרי</td></tr>
+              <tr class="border-t"><td class="px-3 py-2"><span class="copyable" role="button" tabindex="0" aria-label="העתק מספר הזמנה ללוח">946381<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td><td class="px-3 py-2"><span class="copyable" role="button" tabindex="0" aria-label="העתק PNR ללוח">PQAN7J<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td><td class="px-3 py-2">שלומי יצחק דוד</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-scroll-hint" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+      <div class="mt-3 p-3 bg-gray-50 rounded-lg">
+        <div class="font-semibold">כבודה</div>
+        <div class="text-sm text-gray-600">מזוודה 30 ק״ג בטיסה הראשונה ו־35 ק״ג בשאר המקטעים, ועוד טרולי 7 ק״ג.</div>
+      </div>
+    </section>
+
+    <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
+      <h2 class="text-3xl font-bold text-cyan-700 mb-6 flex items-center">
+        <span class="ml-2">🛫</span> טיסות פנים ואזוריות – Thai Vietjet ו־Bangkok Airways
+      </h2>
+      <div class="overflow-x-auto mt-2">
+          <table class="min-w-full text-right text-sm">
+            <thead>
+              <tr class="bg-gray-100"><th class="px-3 py-2">תאריך</th><th class="px-3 py-2">טיסה</th><th class="px-3 py-2">מסלול</th><th class="px-3 py-2">המראה</th><th class="px-3 py-2">נחיתה</th></tr>
+            </thead>
+            <tbody>
+              <tr class="border-t"><td class="px-3 py-2">13/01</td><td class="px-3 py-2"><span class="copyable" role="button" tabindex="0" aria-label="העתק מספר טיסה ללוח">VZ833<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td><td class="px-3 py-2">טוקיו נריטה (NRT) ← בנגקוק (BKK)</td><td class="px-3 py-2">18:30</td><td class="px-3 py-2">23:55</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">14/01</td><td class="px-3 py-2"><span class="copyable" role="button" tabindex="0" aria-label="העתק מספר טיסה ללוח">VZ119<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td><td class="px-3 py-2">בנגקוק (BKK) ← צ׳יאנג מאי (CNX)</td><td class="px-3 py-2">06:30</td><td class="px-3 py-2">07:50</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">20/01</td><td class="px-3 py-2"><span class="copyable" role="button" tabindex="0" aria-label="העתק מספר טיסה ללוח">PG1195<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td><td class="px-3 py-2">צ׳יאנג מאי (CNX) ← בנגקוק (BKK)</td><td class="px-3 py-2">22:35</td><td class="px-3 py-2">23:55</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">21/01</td><td class="px-3 py-2">Bangkok Airways</td><td class="px-3 py-2">בנגקוק (BKK) ← קו סמוי (USM)</td><td class="px-3 py-2">05:50</td><td class="px-3 py-2">06:55</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">28/01</td><td class="px-3 py-2"><span class="copyable" role="button" tabindex="0" aria-label="העתק מספר טיסה ללוח">PG407<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td><td class="px-3 py-2">קו סמוי (USM) ← פוקט (HKT) – יותם, יהודה, ישי, שלומי</td><td class="px-3 py-2">09:20</td><td class="px-3 py-2">10:20</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">28/01</td><td class="px-3 py-2">Bangkok Airways</td><td class="px-3 py-2">קו סמוי (USM) ← פוקט (HKT) – אבישלום</td><td class="px-3 py-2">15:05</td><td class="px-3 py-2">16:05</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-scroll-hint" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+      <div class="overflow-x-auto mt-2">
+          <table class="min-w-full text-right text-sm">
+            <thead>
+              <tr class="bg-gray-100"><th class="px-3 py-2">הזמנה</th><th class="px-3 py-2">PNR</th><th class="px-3 py-2">נוסעים</th></tr>
+            </thead>
+            <tbody>
+              <tr class="border-t"><td class="px-3 py-2"><span class="copyable" role="button" tabindex="0" aria-label="העתק מספר הזמנה ללוח">946446<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td><td class="px-3 py-2"><span class="copyable" role="button" tabindex="0" aria-label="העתק PNR ללוח">8P375W<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td><td class="px-3 py-2">יותם דוד, יהודה בלס, ישי חיון, שלומי יצחק דוד</td></tr>
+              <tr class="border-t"><td class="px-3 py-2"><span class="copyable" role="button" tabindex="0" aria-label="העתק מספר הזמנה ללוח">950228<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td><td class="px-3 py-2"><span class="copyable" role="button" tabindex="0" aria-label="העתק PNR ללוח">8VTXB4<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td><td class="px-3 py-2">אבישלום ישראל דרי</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-scroll-hint" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+      <div class="mt-3 p-3 bg-gray-50 rounded-lg">
+        <div class="font-semibold">כבודה בטיסות אלה</div>
+        <div class="text-sm text-gray-600">מזוודה 20 ק״ג וטרולי 7 ק״ג בלבד – פחות מבאמירייטס.</div>
+      </div>
+    </section>
+
+    <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
+      <h2 class="text-3xl font-bold text-cyan-700 mb-6 flex items-center">
+        <span class="ml-2">🏨</span> מלונות
+      </h2>
+      <ul class="list-none p-0 space-y-3 text-lg">
+        <li class="p-3 bg-gray-50 rounded-lg shadow-sm">
+          <div class="font-semibold">Smile Hotel Shinagawa Sengakuji Ekimae, טוקיו</div>
+          <div class="text-sm text-gray-600 mt-1">06/01–13/01 (7 לילות)</div>
+          <div class="text-sm text-gray-600 mt-1">3 חדרים זוגיים (2+2+1) | לינה בלבד (ארוחת בוקר יפנית בתוספת כ־600 ין)</div>
+          <div class="text-sm text-gray-600 mt-1">צ׳ק־אין: 15:00 | צ׳ק־אאוט: 10:00</div>
+          <div class="text-sm text-gray-600 mt-1">כתובת: <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">3-11-26 Mita, Minato-ku<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span> | טל': <span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+81-3-6700-6300<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+          <div class="text-sm text-gray-600 mt-2">מספר הזמנה: <span class="copyable" role="button" tabindex="0" aria-label="העתק מספר הזמנה ללוח">951316<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+          <div class="text-sm text-gray-600 mt-2"><strong>תחבורה:</strong> 2–4 דקות הליכה מתחנת <strong>Sengakuji</strong> (קו Toei Asakusa, יציאה A4; עם מזוודות עדיף יציאה A2 – עם מעלית). כ-10 דקות הליכה מתחנת <strong>Takanawa Gateway</strong> בקו JR Yamanote.</div>
+          <div class="text-sm text-gray-600 mt-1"><strong>מנריטה למלון עם המזוודות:</strong> רכבת <strong>Keisei Access Express</strong> ממשיכה מהשדה ישירות על קו Toei Asakusa עד Sengakuji – בלי החלפות (לעלות על רכבת לכיוון Haneda Airport או Nishi-Magome). אותו קו גם בחזרה לנריטה ב-13/01. כדאי להימנע משעות העומס (בוקר וערב) – אין מקום למזוודות גדולות ברכבות הצפופות.</div>
+          <div class="text-sm text-gray-600 mt-1"><strong>חלופה בלי לסחוב:</strong> בדלפקי שילוח המזוודות באולם ההגעה בנריטה (Yamato / Sagawa / JAL ABC) אפשר לשלוח את המזוודות ישירות למלון, ולנסוע רק עם תיק קטן. כדאי להשאיר בתיק בגדים ללילה הראשון, למקרה שהמזוודה תגיע רק למחרת.</div>
+        </li>
+        <li class="p-3 bg-gray-50 rounded-lg shadow-sm">
+          <div class="font-semibold">Melia Chiang Mai</div>
+          <div class="text-sm text-gray-600 mt-1">14/01–17/01 (3 לילות)</div>
+          <div class="text-sm text-gray-600 mt-1">2 חדרים Double City View (3+2) | לינה וארוחת בוקר</div>
+          <div class="text-sm text-gray-600 mt-1">כתובת: <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Charoenprathet Road, Changklan<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span> | טל': <span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+66-5209-0699<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+          <div class="text-sm text-gray-600 mt-2">מספר הזמנה: <span class="copyable" role="button" tabindex="0" aria-label="העתק מספר הזמנה ללוח">950916<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+        </li>
+        <li class="p-3 bg-gray-50 rounded-lg shadow-sm">
+          <img src="files/hotel-yoma-pai.jpg" alt="מלון Yoma בפאי" class="w-full rounded-md shadow-sm mb-3" style="height: 280px; object-fit: cover; object-position: center 40%;" />
+          <div class="font-semibold">Yoma Hotel, פאי</div>
+          <div class="text-sm text-gray-600 mt-1">17/01–19/01 (2 לילות)</div>
+          <div class="text-sm text-gray-600 mt-1">כלול בטיול הכשר לפאי</div>
+        </li>
+        <li class="p-3 bg-gray-50 rounded-lg shadow-sm">
+          <div class="font-semibold">Le Bis Hotel, צ׳יאנג מאי</div>
+          <div class="text-sm text-gray-600 mt-1">19/01–20/01 (לילה אחד)</div>
+          <div class="text-sm text-gray-600 mt-1">Deluxe Queen | לינה וארוחת בוקר</div>
+          <div class="text-sm text-gray-600 mt-1">צ׳ק־אין: 14:00 | צ׳ק־אאוט: 12:00</div>
+          <div class="text-sm text-gray-600 mt-1">כתובת: <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Changklan Road, Changklan<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span> | טל': <span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+66-92-775-7895<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+          <div class="text-sm text-gray-600 mt-2">מספר הזמנה: <span class="copyable" role="button" tabindex="0" aria-label="העתק מספר הזמנה ללוח">951212<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+        </li>
+        <li class="p-3 bg-gray-50 rounded-lg shadow-sm">
+          <div class="font-semibold">Le Murraya Boutique Hotel, קו סמוי</div>
+          <div class="text-sm text-gray-600 mt-1">21/01–28/01 (7 לילות)</div>
+          <div class="text-sm text-gray-600 mt-1">Deluxe Triple + Deluxe Double | לינה בלבד</div>
+          <div class="text-sm text-gray-600 mt-1">צ׳ק־אין: 14:00 | צ׳ק־אאוט: 12:00</div>
+          <div class="text-sm text-gray-600 mt-1">כתובת: <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Moo 3, Chaweng<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span> | טל': <span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+66-77-414-558<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+          <div class="text-sm text-gray-600 mt-2">מספר הזמנה: <span class="copyable" role="button" tabindex="0" aria-label="העתק מספר הזמנה ללוח">949177<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+        </li>
+        <li class="p-3 bg-gray-50 rounded-lg shadow-sm">
+          <div class="font-semibold">The Charm Resort Phuket, פטונג</div>
+          <div class="text-sm text-gray-600 mt-1">28/01–04/02 (7 לילות)</div>
+          <div class="text-sm text-gray-600 mt-1">סוויטה משפחתית לחמישה | לינה בלבד</div>
+          <div class="text-sm text-gray-600 mt-1">צ׳ק־אין: 15:00 | צ׳ק־אאוט: 12:00</div>
+          <div class="text-sm text-gray-600 mt-1">כתובת: <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Thaweewong Road, Patong Beach<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span> | טל': <span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+66-76-318-300<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+          <div class="text-sm text-gray-600 mt-2">מספר הזמנה: <span class="copyable" role="button" tabindex="0" aria-label="העתק מספר הזמנה ללוח">949201<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+        </li>
+      </ul>
+      <p class="text-base text-gray-700 mt-3">בצ׳ק־אין בטוקיו נדרשים דרכונים; ייתכן גם פיקדון בכרטיס אשראי, ומס עירוני משולם במקום. בתאילנד רוב המלונות גובים פיקדון בכרטיס אשראי בכניסה, שמוחזר ביציאה.</p>
+    </section>
+
+    <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
+      <h2 class="text-3xl font-bold text-cyan-700 mb-6 flex items-center">
+        <span class="ml-2">🕯️</span> שבתות בטיול
+      </h2>
+      <p class="text-lg mb-2">ארבע שבתות, כל אחת ביעד אחר. מומלץ להירשם מראש לסעודות שבת בבית חב״ד המקומי. בטוקיו אפשר להזמין סעודות שבת מחב״ד יפן עד יום חמישי ב-18:00 (פרטים בפרק "אוכל כשר בטוקיו").</p>
+      <div class="overflow-x-auto mt-2">
+          <table class="min-w-full text-right text-sm">
+            <thead>
+              <tr class="bg-gray-100"><th class="px-3 py-2">שבת</th><th class="px-3 py-2">מקום</th><th class="px-3 py-2">מלון</th></tr>
+            </thead>
+            <tbody>
+              <tr class="border-t"><td class="px-3 py-2">08/01–09/01</td><td class="px-3 py-2">טוקיו</td><td class="px-3 py-2">Smile Hotel Shinagawa</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">15/01–16/01</td><td class="px-3 py-2">צ׳יאנג מאי</td><td class="px-3 py-2">Melia Chiang Mai</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">22/01–23/01</td><td class="px-3 py-2">קו סמוי</td><td class="px-3 py-2">Le Murraya</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">29/01–30/01</td><td class="px-3 py-2">פוקט</td><td class="px-3 py-2">The Charm Resort</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-scroll-hint" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+    </section>
+
+    <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
+      <h2 class="text-3xl font-bold text-cyan-700 mb-6 flex items-center">
+        <span class="ml-2">🛂</span> מסמכים ונהלי כניסה
+      </h2>
+      <ul class="list-none p-0 space-y-2 text-lg">
+        <li>☐ דרכון בתוקף לפחות 6 חודשים מיום היציאה, עם עמוד ריק אחד לפחות.</li>
+        <li>☐ <strong>יפן:</strong> מומלץ למלא את Visit Japan Web לפני הטיסה, כדי לקצר את הכניסה ואת המכס בנריטה.</li>
+        <li>☐ <strong>תאילנד – TDAC:</strong> כרטיס הגעה דיגיטלי חובה לכל נוסע, ממלאים באתר <a href="https://tdac.immigration.go.th" target="_blank" class="text-blue-700 hover:underline">tdac.immigration.go.th</a> בתוך 3 הימים שלפני ההגעה. הנחיתה בבנגקוק ב־13/01 בלילה, אז אפשר למלא מ־10/01. כתובת הלינה הראשונה: Melia Chiang Mai.</li>
+        <li>☐ <strong>תאילנד – ויזה:</strong> ישראלים נכנסים בלי ויזה לשהייה של עד 30 יום, החל מ־15 בספטמבר 2026. השהייה כאן היא 13/01–04/02, כ־22 יום, בתוך המגבלה.</li>
+        <li>☐ <strong>כרטיס יציאה:</strong> כדאי שיהיה בטלפון אישור הטיסה חזרה מפוקט (04/02), כי ייתכן שיבקשו אותו בכניסה.</li>
+        <li>☐ ביטוח נסיעות לכל הנוסעים, כולל כיסוי לפעילויות ימיות ואקסטרים (ספיד בואט, אומגות).</li>
+        <li>☐ בתי מלון ביפן מבקשים מספר דרכון ואזרחות מכל אורח זר בצ׳ק־אין.</li>
+        <li>☐ צילום דרכון ושוברים שמורים גם בענן וגם מודפסים.</li>
+      </ul>
+    </section>
+
+    <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
+      <h2 class="text-3xl font-bold text-cyan-700 mb-6 flex items-center">
+        <span class="ml-2">📱</span> כרטיס סים / eSIM
+      </h2>
+      <ul class="list-disc pr-6 space-y-2 text-lg">
+        <li>eSIM מומלץ: <a href="https://wing.travel/a/WING-HO" target="_blank" class="text-blue-700 hover:underline">Wing.Travel</a> - מופעל מראש מהארץ, בלי צורך להחליף כרטיס פיזי</li>
+        <li class="p-2 bg-yellow-50 border-l-4 border-yellow-400 text-yellow-800 rounded-md text-base font-semibold">ללקוחות H.O Travel יש הנחה קבועה של 10% בכל הזמנה</li>
+      </ul>
+    </section>
+
+    <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
+      <h2 class="text-3xl font-bold text-cyan-700 mb-6 flex items-center">
+        <span class="ml-2">🗼</span> המלצות טוקיו
+      </h2>
+      <div class="mb-5">
+        <h3 class="text-xl font-semibold mb-2">🏙️ חלוקת הימים לפי אזורים</h3>
+        <ul class="list-disc pr-6 space-y-2 text-lg">
+          <li><strong>שיבויה (Shibuya)</strong> – אזור גדול, תוסס וצבעוני ששווה לפחות יום שלם. חובה לעבור ב<strong>צומת שיבויה (Shibuya Crossing)</strong> – מעבר החצייה המפורסם בעולם. כולל <strong>מריו קארט</strong> – חובה להביא רישיון נהיגה בינלאומי חדש ובתוקף.</li>
+          <li><strong>הארג׳וקו (Harajuku) + אומוטסנדו (Omotesando)</strong> – רחובות מגניבים, בוטיקים וחנויות וינטג׳ ואווירה סטייל. בדרך:
+            <ul class="list-disc pr-6 mt-1 space-y-1">
+              <li><strong>רחוב טאקשיטה (Takeshita Street)</strong> – הרחוב הצבעוני והתוסס של הרג׳וקו.</li>
+              <li><strong>Cat Street</strong> – רחוב שמחבר בין שיבויה להרג׳וקו, עם חנויות מיוחדות, וינטג׳, קפה ואווירה שאי אפשר להתעייף ממנה.</li>
+            </ul>
+          </li>
+          <li><strong>אסקוסה (Asakusa) + קפבשי (Kappabashi) + אקיהברה (Akihabara)</strong> – מקדש ורחובות יפים בשילוב עם רובע הטכנולוגיה.</li>
+          <li><strong>שינג׳וקו (Shinjuku)</strong> – דומה לשיבויה ומצדיקה יום שלם. בערב – טיול ב<strong>קבוקיצ׳ו (Kabukicho)</strong>, רובע האורות והשלטים.</li>
+        </ul>
+      </div>
+      <div class="mb-5">
+        <h3 class="text-xl font-semibold mb-2">🌆 אחר הצהריים – ערב מוקדם: כל פעם שכונה אחרת</h3>
+        <ul class="list-disc pr-6 space-y-2 text-lg">
+          <li><strong>שימוקיטזאווה (Shimokitazawa)</strong> – אווירה היפסטרית צעירה, מלאה בחנויות וינטג׳ ויד שנייה, בתי קפה, חנויות תקליטים וסמטאות שכיף ללכת בהן לאיבוד.</li>
+          <li><strong>נאקמגורו (Nakameguro)</strong> – אזור נעים ופחות תיירותי משיבויה ושינג׳וקו: הליכה לאורך נהר מגורו, בתי קפה מיוחדים וחנויות בוטיק. שווה לקפוץ ל-<strong>Starbucks Reserve Roastery Tokyo</strong> – מבנה מרשים בן ארבע קומות.</li>
+          <li><strong>דאייקניאמה (Daikanyama)</strong> – "ברוקלין של טוקיו".</li>
+          <li><strong>קיצ׳יג׳וג׳י (Kichijoji)</strong> – רחובות יפים באווירה מקומית, שמזכירה את קיוטו.</li>
+        </ul>
+      </div>
+      <div class="mb-5">
+        <h3 class="text-xl font-semibold mb-2">🛍️ שוק הפשפשים במסלול המרוצים Oi (Tokyo City Flea Market)</h3>
+        <ul class="list-disc pr-6 space-y-2 text-lg">
+          <li>שוק הפשפשים הגדול בטוקיו, במגרש החניה של מסלול המרוצים Oi. הכניסה חופשית.</li>
+          <li><strong>מתי:</strong> בסופי שבוע (בעיקר שבת וראשון) – אצלכם זה מתאים ל<strong>יום ראשון 10/01</strong>. עד 10/01/2027 השעות מקוצרות, כ-08:45–14:15, אז כדאי להגיע בבוקר. בגשם השוק מבוטל – כדאי לבדוק בעמוד האינסטגרם של השוק לפני שיוצאים.</li>
+          <li><strong>איך מגיעים מהמלון:</strong>
+            <ol class="list-decimal pr-6 mt-1 space-y-1">
+              <li>הליכה של 2–4 דקות לתחנת <strong>Sengakuji</strong> (יציאה A4, או A2 – עם מעלית).</li>
+              <li>עלייה על קו <strong>Toei Asakusa</strong> לכיוון Asakusa (צפונה) וירידה בתחנת <strong>Daimon</strong> (2 תחנות).</li>
+              <li>מעבר בהליכה קצרה לתחנת <strong>Hamamatsuchō</strong>, שמחוברת ל-Daimon.</li>
+              <li>מעבר ל-<strong>Tokyo Monorail</strong> וירידה בתחנת <strong>Ōi Keibajō-mae</strong>.</li>
+              <li>הליכה של כ-3 דקות לשוק.</li>
+            </ol>
+          </li>
+        </ul>
+      </div>
+      <div class="mb-5">
+        <h3 class="text-xl font-semibold mb-2">✨ חוויות</h3>
+        <ul class="list-disc pr-6 space-y-2 text-lg">
+          <li><strong>TeamLab Borderless</strong> – מוזיאון אמנות דיגיטלית סוחף של אורות, מראות והקרנות. כדאי להזמין כרטיסים מראש.</li>
+          <li><strong>The Head Spa Tokyo</strong> – ספא ראש יפני: עיסוי קרקפת, חפיפה וטיפולי שיער באווירה רגועה ומקצועית. דרך מצוינת להירגע אחרי ימים שלמים של הליכות.</li>
+        </ul>
+      </div>
+      <div class="mb-5">
+        <h3 class="text-xl font-semibold mb-2">📲 אפליקציות שימושיות ביפן</h3>
+        <ul class="list-disc pr-6 space-y-2 text-lg">
+          <li><strong>Google Maps</strong> – ניווט מדויק בתחבורה הציבורית, כולל בתוך תחנות הרכבת ואפילו בפארקים.</li>
+          <li><strong>GO</strong> – הזמנת מוניות, גם סתם ככה ברחוב, ואפילו מוניות לשדה התעופה.</li>
+          <li><strong>Flush</strong> – איתור שירותים ציבוריים קרובים.</li>
+        </ul>
+      </div>
+      <div class="mb-5">
+        <h3 class="text-xl font-semibold mb-2">🗻 טיול יום להר פוג׳י</h3>
+        <ul class="list-disc pr-6 space-y-2 text-lg">
+          <li><strong>סיור יום קבוצתי מאורגן:</strong> אוטובוס עם מדריך דובר אנגלית שיוצא משינג׳וקו בבוקר (בדרך כלל בין 07:30 ל-08:30) וחוזר בערב – כ-10 שעות. בלי להתעסק בתחבורה בין האתרים, שמרוחקים זה מזה.</li>
+          <li><strong>איך סוגרים:</strong> באתרי הזמנת אטרקציות כמו Klook, GetYourGuide, Viator או VELTRA – מחפשים "Mt Fuji day tour from Shinjuku" ובוחרים סיור שכולל את אגם קוואגוצ׳יקו ואושינו האקאי. מהמלון לשינג׳וקו כחצי שעה בקו JR Yamanote (מתחנת Takanawa Gateway) – לצאת מוקדם.</li>
+          <li><strong>לפני שסוגרים:</strong>
+            <ul class="list-disc pr-6 mt-1 space-y-1">
+              <li><strong>מזג אוויר</strong> – לבחור יום עם תחזית בהירה; בעננים לא רואים את ההר.</li>
+              <li><strong>אופציית ביטול</strong> – לבחור סיור עם ביטול חינם עד 24 שעות לפני, כדי שאפשר יהיה להזיז לפי התחזית.</li>
+              <li><strong>אוכל</strong> – לקחת אוכל כשר לכל היום; באזור אין אפשרויות כשרות.</li>
+            </ul>
+          </li>
+          <li><strong>אגם קוואגוצ׳יקו (Kawaguchiko)</strong> – האגם המרכזי למרגלות ההר, עם תצפיות יפות על פוג׳י.</li>
+          <li><strong>פגודת צ׳וריטו (Chureito Pagoda)</strong> – בפארק Arakurayama Sengen; התצפית הקלאסית על הר פוג׳י. העלייה אליה במדרגות.</li>
+          <li><strong>אושינו האקאי (Oshino Hakkai)</strong> – כפר קטן עם בריכות מעיינות צלולות שלא קופאות גם בחורף.</li>
+          <li><strong>בינואר:</strong> חורף – ההר מושלג ובימים בהירים הנוף מדהים, אבל ייתכן שלג בדרכים. התחנה החמישית על ההר סגורה בדרך כלל בחורף (הסיורים מחליפים אותה בתצפית אחרת). להתלבש חם.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-xl font-semibold mb-2">🌊 טיול יום קליל: קמאקורה והאי אנושימה (Enoshima)</h3>
+        <p class="text-lg mb-2">יום רגוע ליד הים, קרוב מאוד למלון – בלי שעות של נסיעה ובלי מסלולים מתישים.</p>
+        <ul class="list-disc pr-6 space-y-2 text-lg">
+          <li><strong>הלוך:</strong> מתחנת Shinagawa בקו JR Yokosuka ישירות לקמאקורה – כ-50 דקות.</li>
+          <li><strong>רכבת Enoden</strong> – רכבת קטנה וותיקה שנוסעת לאורך חוף הים מקמאקורה עד אנושימה. הנסיעה עצמה חוויה.</li>
+          <li><strong>האי אנושימה</strong> – אי קטן שמחובר ליבשה בגשר:
+            <ul class="list-disc pr-6 mt-1 space-y-1">
+              <li><strong>מגדל התצפית Sea Candle</strong> – נוף פנורמי לחוף ולים, וביום בהיר רואים גם את הר פוג׳י.</li>
+              <li><strong>מערות Iwaya</strong> – מערות ים שנחצבו על ידי הגלים בקצה האי (כ-500 ין).</li>
+              <li>כרטיס <strong>Enopass</strong> משלב את המדרגות הנעות על האי, ה-Sea Candle והמערות.</li>
+            </ul>
+          </li>
+          <li><strong>חזור:</strong> מאנושימה ב-Enoden לתחנת Fujisawa (כ-15–20 דקות), ומשם בקו JR Tokaido חזרה ל-Shinagawa (כ-50 דקות).</li>
+          <li>בסופי שבוע עמוס יותר – עדיף להגיע ביום חול ומוקדם.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
+      <h2 class="text-3xl font-bold text-cyan-700 mb-6 flex items-center">
+        <span class="ml-2">🍱</span> אוכל כשר בטוקיו
+      </h2>
+      <div class="mb-6">
+        <h3 class="text-xl font-semibold mb-2">✡️ חב״ד יפן – הזמנת ארוחות כשרות</h3>
+        <p class="text-lg mb-2">ארוחות כשרות בהשגחת הרב בנימין אדרי (Kosher Japan) – משלוח למלון, איסוף עצמי או ארוחה בבית חב״ד. אפשר להזמין מהתפריט גם סעודות שבת.</p>
+        <div class="text-lg mb-3">טלפון להזמנות: <span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+81 90-8394-7707<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+        <ul class="list-disc pr-6 space-y-1 text-base mb-3">
+          <li>תשלום מראש; ההזמנה מאושרת רק אחרי התשלום. המחירים לא כוללים מס.</li>
+          <li>מבקשים להזמין 3 ימים מראש (משתדלים גם בהתראה קצרה יותר).</li>
+          <li>הזמנות למשלוח לשבת – עד יום חמישי ב-18:00.</li>
+          <li>משלוח בטוקיו: 65$. המשלוח המוקדם ביותר ב-11:00; ארוחת בוקר אפשר לקבל כבר בערב הקודם.</li>
+          <li>בהזמנה למלון יש לשלוח בהודעה: שם המלון וכתובתו (Smile Hotel Shinagawa Sengakuji Ekimae, 3-11-26 Mita, Minato-ku), שם המזמין ותאריך המשלוח.</li>
+        </ul>
+        <img src="files/chabad-tokyo-kosher-menu.jpg" alt="תפריט הארוחות הכשרות של חב״ד יפן בטוקיו" class="w-full rounded-md shadow-sm" />
+      </div>
+      <div class="mb-6">
+        <h3 class="text-xl font-semibold mb-2">🍣 אומקסה כשר – ארוחה יפנית גורמה</h3>
+        <p class="text-lg mb-3">חב״ד טוקיו מציעים גם ארוחת <strong>אומקסה (Omakase)</strong> כשרה – ארוחה יפנית של מנות שהשף בוחר ומגיש. חוויה מיוחדת שכדאי לבדוק מולם (זמינות, מחיר ותיאום) באותו מספר טלפון.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <img src="files/omakase-1.jpg" alt="שולחן ארוחת אומקסה כשרה בחב״ד טוקיו" class="w-full rounded-md shadow-sm" style="height: 260px; object-fit: cover;" />
+          <img src="files/omakase-2.jpg" alt="מגש סשימי בארוחת אומקסה כשרה בחב״ד טוקיו" class="w-full rounded-md shadow-sm" style="height: 260px; object-fit: cover;" />
+        </div>
+      </div>
+      <div>
+        <h3 class="text-xl font-semibold mb-2">🥙 David's Deli – מסעדה כשרה</h3>
+        <ul class="list-disc pr-6 space-y-2 text-lg">
+          <li>מסעדה כשרה גלאט בהשגחת חב״ד טוקיו (הרב מנדי סודקביץ׳) – מטבח מזרח תיכוני, יפני, אמריקאי והודי. יש גם סטים לשבת וקייטרינג.</li>
+          <li><strong>מיקום:</strong> באותה שכונה של המלון (Mita), ליד תחנת Shirokane-Takanawa. כתובת: <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">5-13-13 Mita, Minato-ku, Tokyo<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></li>
+          <li><strong>שעות (לפי אתר המסעדה):</strong> שני–חמישי 11:00–15:00 ו-17:00–22:00, שישי 11:00–15:00, שבת סגור. כדאי לוודא באתר לפני ההגעה, ובמיוחד ביום ראשון.</li>
+          <li><strong>תפריט והזמנה אונליין:</strong> <a href="https://ddkosher.jp/menu/" target="_blank" class="text-blue-700 hover:underline">ddkosher.jp/menu</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
+      <h2 class="text-3xl font-bold text-cyan-700 mb-6 flex items-center">
+        <span class="ml-2">🏝️</span> המלצות פוקט
+      </h2>
+      <div class="mb-5">
+        <h3 class="text-xl font-semibold mb-2">🚤 טיול איים בספיד בואט פרטית</h3>
+        <p class="text-lg mb-2">כ־380 ₪ לאדם. אפשר לסגור בדוכנים ברחוב הראשי, לפעמים גם בזול יותר, ואפשר לסגור גם ערב לפני. כולל איסוף והחזרה מהמלון, שתייה, פירות ונהג לאורך כל היום.</p>
+        <ol class="list-decimal pr-6 space-y-2 text-lg">
+          <li><strong>Khai Island</strong> – כ־20 דקות שיט.</li>
+          <li><strong>שמורת איי פי פי</strong> – דמי כניסה לשמורה כ־40 ₪ לאדם, משולמים במקום.</li>
+          <li><strong>Wang Long Bay</strong></li>
+          <li><strong>Monkey Bay</strong></li>
+          <li><strong>Phi Phi Island</strong> – ירידה לחוף: חנויות בגדים, תכשיטים ודוכני פירות.</li>
+          <li><strong>Maya Bay</strong> – אחד המפרצים היפים באזור. מומלץ לדעת שהשחייה והשנירקול במפרץ עצמו אסורים: נכנסים למים עד גובה הברך בלבד. לשנירקול עוצרים בדרך כלל במפרצים הסמוכים, כמו <strong>Pileh</strong>.</li>
+        </ol>
+      </div>
+      <div class="mb-5">
+        <h3 class="text-xl font-semibold mb-2">🎢 אטרקציות</h3>
+        <ul class="list-disc pr-6 space-y-2 text-lg">
+          <li><strong>Hanuman World</strong> – פארק אקסטרים עם אומגות ומתקנים בגובה. אפשר לסגור מראש באתר הפארק. יש עליות וירידות בשטח, כדאי לקחת בחשבון נעליים נוחות.</li>
+          <li><strong>Andamanda Phuket</strong> – פארק מים גדול.</li>
+        </ul>
+      </div>
+      <div class="mb-5">
+        <h3 class="text-xl font-semibold mb-2">💆 מסאז׳</h3>
+        <ul class="list-disc pr-6 space-y-2 text-lg">
+          <li><strong>Chakra Massage and Beauty</strong> – מסאז׳ טוב מאוד.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-xl font-semibold mb-2">🍽️ אוכל כשר</h3>
+        <ul class="list-disc pr-6 space-y-2 text-lg">
+          <li><strong>שיפודי באבי</strong> – מסעדה כשרה, מנות גדולות, שווה את המחיר.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
+      <h2 class="text-3xl font-bold text-cyan-700 mb-6 flex items-center">
+        <span class="ml-2">📞</span> טלפונים חשובים
+      </h2>
+      <div class="overflow-x-auto mt-2">
+          <table class="min-w-full text-right text-sm">
+            <thead>
+              <tr class="bg-gray-100"><th class="px-3 py-2">גורם</th><th class="px-3 py-2">טלפון</th></tr>
+            </thead>
+            <tbody>
+              <tr class="border-t"><td class="px-3 py-2">מוקד ההזמנות (שוברים ושינויים)</td><td class="px-3 py-2"><span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+972-54-879-2582<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span> · <span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק אימייל ללוח">hodaya869@gmail.com<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td></tr>
+              <tr class="border-t"><td class="px-3 py-2">Smile Hotel Shinagawa, טוקיו</td><td class="px-3 py-2"><span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+81-3-6700-6300<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td></tr>
+              <tr class="border-t"><td class="px-3 py-2">חב״ד יפן – הזמנת אוכל כשר בטוקיו</td><td class="px-3 py-2"><span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+81 90-8394-7707<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td></tr>
+              <tr class="border-t"><td class="px-3 py-2">Melia Chiang Mai</td><td class="px-3 py-2"><span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+66-5209-0699<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td></tr>
+              <tr class="border-t"><td class="px-3 py-2">Le Bis Hotel, צ׳יאנג מאי</td><td class="px-3 py-2"><span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+66-92-775-7895<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td></tr>
+              <tr class="border-t"><td class="px-3 py-2">Le Murraya, קו סמוי</td><td class="px-3 py-2"><span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+66-77-414-558<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td></tr>
+              <tr class="border-t"><td class="px-3 py-2">The Charm Resort, פוקט</td><td class="px-3 py-2"><span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+66-76-318-300<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td></tr>
+              <tr class="border-t"><td class="px-3 py-2">חירום ביפן – משטרה / אמבולנס</td><td class="px-3 py-2">110 / 119</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">חירום בתאילנד – משטרת תיירים</td><td class="px-3 py-2">1155</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">חירום בתאילנד – אמבולנס</td><td class="px-3 py-2">1669</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-scroll-hint" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+    </section>
+  </main>
+  </div>
+  <footer class="text-center text-sm text-gray-600 py-6 px-4">
+    <a href="accessibility-statement.html" class="underline hover:text-cyan-700">הצהרת נגישות</a>
+    <span class="mx-2">•</span>
+    <span>הודיה אוריאן טרוול</span>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const KIT_EXPIRY = new Date('2027-02-06T00:00:00+02:00');
+      const loadingScreen = document.getElementById('loadingScreen');
+      const loadingLogo = document.getElementById('loadingLogo');
+      const loadingPlane = document.getElementById('loadingPlane');
+      const mainContent = document.getElementById('mainContent');
+      const headerLogo = document.querySelector('.logo-container');
+      const aiDisclaimerOverlay = document.getElementById('aiDisclaimerOverlay');
+      const aiDisclaimerConfirm = document.getElementById('aiDisclaimerConfirm');
+
+      aiDisclaimerConfirm.addEventListener('click', () => {
+        aiDisclaimerOverlay.classList.remove('visible');
+      });
+
+      // Generate random loading duration between 2-7 seconds
+      const loadingDuration = Math.random() * 5000 + 2000; // 2000-7000ms
+
+      // Set CSS variable for plane animation
+      loadingPlane.style.setProperty('--loading-duration', loadingDuration + 'ms');
+
+      // Start loading
+      setTimeout(() => {
+        // Start logo animation to header position
+        loadingLogo.classList.add('animating');
+
+        // Hide loading screen with 0.5s fade during animation
+        setTimeout(() => {
+          loadingScreen.classList.add('hidden');
+        }, 700); // Hide loading screen 0.5s before animation completes
+
+        // Show main content after animation completes
+        setTimeout(() => {
+          if (new Date() >= KIT_EXPIRY) {
+            let agentAccess = false;
+            try { agentAccess = localStorage.getItem('hoTravelAgent') === '1'; } catch (e) {}
+            if (!agentAccess) {
+              window.location.replace('../thank-you.html');
+              return;
+            }
+          }
+          mainContent.classList.add('visible');
+          aiDisclaimerOverlay.classList.add('visible');
+
+          // Show the header logo after the animated logo reaches its position
+          setTimeout(() => {
+            headerLogo.classList.add('visible');
+            // Hide the loading logo with fade effect after header logo appears
+            setTimeout(() => {
+              loadingLogo.classList.add('fade-out');
+            }, 200);
+          }, 300);
+        }, 1200); // Match the logo animation duration
+      }, loadingDuration);
+    });
+  </script>
+</body>
+</html>
