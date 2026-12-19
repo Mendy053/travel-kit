@@ -807,7 +807,6 @@
             </tbody>
           </table>
         </div>
-        <div class="table-scroll-hint" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
     </section>
 
     <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
@@ -845,7 +844,6 @@
             </tbody>
           </table>
         </div>
-        <div class="table-scroll-hint" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
     </section>
 
     <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
@@ -866,7 +864,6 @@
             </tbody>
           </table>
         </div>
-        <div class="table-scroll-hint" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
       <p class="text-base mt-3"><strong>כדאי לקחת לטיול:</strong> בגדי החלפה ונעלי מים לרפטינג ולמפלים, בגד ים למעיינות החמים, וסוודר לערבים ולבקרים, שקרירים בפאי בינואר.</p>
     </section>
 
@@ -888,7 +885,6 @@
             </tbody>
           </table>
         </div>
-        <div class="table-scroll-hint" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
       <div class="overflow-x-auto mt-2">
           <table class="min-w-full text-right text-sm">
             <thead>
@@ -901,7 +897,6 @@
             </tbody>
           </table>
         </div>
-        <div class="table-scroll-hint" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
       <div class="mt-3 p-3 bg-gray-50 rounded-lg">
         <div class="font-semibold">כבודה</div>
         <div class="text-sm text-gray-600">מזוודה 30 ק״ג בטיסה הראשונה ו־35 ק״ג בשאר המקטעים, ועוד טרולי 7 ק״ג.</div>
@@ -927,7 +922,6 @@
             </tbody>
           </table>
         </div>
-        <div class="table-scroll-hint" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
       <div class="overflow-x-auto mt-2">
           <table class="min-w-full text-right text-sm">
             <thead>
@@ -939,7 +933,6 @@
             </tbody>
           </table>
         </div>
-        <div class="table-scroll-hint" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
       <div class="mt-3 p-3 bg-gray-50 rounded-lg">
         <div class="font-semibold">כבודה בטיסות אלה</div>
         <div class="text-sm text-gray-600">מזוודה 20 ק״ג וטרולי 7 ק״ג בלבד – פחות מבאמירייטס.</div>
@@ -1038,7 +1031,6 @@
             </tbody>
           </table>
         </div>
-        <div class="table-scroll-hint" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
     </section>
 
     <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
@@ -1259,7 +1251,6 @@
             </tbody>
           </table>
         </div>
-        <div class="table-scroll-hint" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
     </section>
   </main>
   </div>
@@ -1272,6 +1263,9 @@
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       const KIT_EXPIRY = new Date('2027-02-06T00:00:00+02:00');
+      // Always open the kit from the top (no restored or mid-loading scroll position)
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      document.documentElement.style.overflow = 'hidden';
       const loadingScreen = document.getElementById('loadingScreen');
       const loadingLogo = document.getElementById('loadingLogo');
       const loadingPlane = document.getElementById('loadingPlane');
@@ -1310,6 +1304,8 @@
               return;
             }
           }
+          document.documentElement.style.overflow = '';
+          window.scrollTo(0, 0);
           mainContent.classList.add('visible');
           aiDisclaimerOverlay.classList.add('visible');
 

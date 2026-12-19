@@ -1079,6 +1079,9 @@
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       const KIT_EXPIRY = new Date('2026-10-04T00:00:00+03:00');
+      // Always open the kit from the top (no restored or mid-loading scroll position)
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      document.documentElement.style.overflow = 'hidden';
       const loadingScreen = document.getElementById('loadingScreen');
       const loadingLogo = document.getElementById('loadingLogo');
       const loadingPlane = document.getElementById('loadingPlane');
@@ -1117,6 +1120,8 @@
               return;
             }
           }
+          document.documentElement.style.overflow = '';
+          window.scrollTo(0, 0);
           mainContent.classList.add('visible');
           aiDisclaimerOverlay.classList.add('visible');
 
