@@ -425,6 +425,17 @@
       font-size: 18px; line-height: 1; cursor: pointer; color: #6b7280; padding: 6px; border-radius: 6px;
     }
     #sectionNavClose:hover, #sectionNavClose:focus { color: #1f2937; background: #f3f4f6; outline: 2px solid #0e7490; }
+    /* Hotel extra-photos gallery */
+    .hotel-gallery-btn { display:inline-flex; align-items:center; gap:6px; margin-top:10px; padding:6px 14px; border:1.5px solid #0e7490; color:#0e7490; background:#fff; border-radius:9999px; font-size:0.95rem; font-weight:600; cursor:pointer; }
+    .hotel-gallery-btn:hover, .hotel-gallery-btn:focus-visible { background:#ecfeff; outline:none; box-shadow:0 0 0 3px rgba(14,116,144,.25); }
+    .hotel-gallery { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:10px; }
+    .hotel-gallery[hidden] { display:none; }
+    .hotel-gallery img { width:100%; height:150px; object-fit:cover; border-radius:6px; cursor:zoom-in; }
+    @media (min-width:768px) { .hotel-gallery { grid-template-columns:repeat(3,1fr); } .hotel-gallery img { height:170px; } }
+    #galLightbox { position:fixed; inset:0; background:rgba(0,0,0,.88); display:none; align-items:center; justify-content:center; z-index:10000; padding:16px; }
+    #galLightbox.open { display:flex; }
+    #galLightbox img { max-width:100%; max-height:88vh; border-radius:8px; cursor:zoom-out; }
+    #galLightbox button { position:absolute; top:12px; left:12px; background:#fff; color:#111; border:0; border-radius:9999px; width:40px; height:40px; font-size:22px; line-height:40px; cursor:pointer; }
   </style>
   <style id="a11y-styles">
     #a11y-toggle {
@@ -960,6 +971,12 @@
           <div class="text-sm text-gray-600 mt-2"><strong>תחבורה:</strong> 2–4 דקות הליכה מתחנת <strong>Sengakuji</strong> (קו Toei Asakusa, יציאה A4; עם מזוודות עדיף יציאה A2 – עם מעלית). כ-10 דקות הליכה מתחנת <strong>Takanawa Gateway</strong> בקו JR Yamanote.</div>
           <div class="text-sm text-gray-600 mt-1"><strong>מנריטה למלון עם המזוודות:</strong> רכבת <strong>Keisei Access Express</strong> ממשיכה מהשדה ישירות על קו Toei Asakusa עד Sengakuji – בלי החלפות (לעלות על רכבת לכיוון Haneda Airport או Nishi-Magome). אותו קו גם בחזרה לנריטה ב-13/01. כדאי להימנע משעות העומס (בוקר וערב) – אין מקום למזוודות גדולות ברכבות הצפופות.</div>
           <div class="text-sm text-gray-600 mt-1"><strong>חלופה בלי לסחוב:</strong> בדלפקי שילוח המזוודות באולם ההגעה בנריטה (Yamato / Sagawa / JAL ABC) אפשר לשלוח את המזוודות ישירות למלון, ולנסוע רק עם תיק קטן. כדאי להשאיר בתיק בגדים ללילה הראשון, למקרה שהמזוודה תגיע רק למחרת.</div>
+          <button type="button" class="hotel-gallery-btn" aria-expanded="false" aria-controls="gal-smile">📷 <span class="lbl">תמונות נוספות</span></button>
+          <div id="gal-smile" class="hotel-gallery" hidden>
+            <img src="files/gal-smile-1.jpg" alt="הכניסה למלון Smile" loading="lazy" />
+            <img src="files/gal-smile-2.jpg" alt="חדר במלון" loading="lazy" />
+            <img src="files/gal-smile-3.jpg" alt="חדר הרחצה" loading="lazy" />
+          </div>
         </li>
         <li class="p-3 bg-gray-50 rounded-lg shadow-sm">
           <div class="font-semibold">🌙 הלילות בשדה התעופה בבנגקוק (סוברנבהומי)</div>
@@ -983,6 +1000,19 @@
           <div class="text-sm text-gray-600 mt-1">2 חדרים Double City View (3+2) | לינה וארוחת בוקר</div>
           <div class="text-sm text-gray-600 mt-1">כתובת: <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Charoenprathet Road, Changklan<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span> | טל': <span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+66-5209-0699<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
           <div class="text-sm text-gray-600 mt-2">מספר הזמנה: <span class="copyable" role="button" tabindex="0" aria-label="העתק מספר הזמנה ללוח">950916<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+          <button type="button" class="hotel-gallery-btn" aria-expanded="false" aria-controls="gal-melia">📷 <span class="lbl">תמונות נוספות</span></button>
+          <div id="gal-melia" class="hotel-gallery" hidden>
+            <img src="files/gal-melia-1.jpg" alt="הכניסה למלון" loading="lazy" />
+            <img src="files/gal-melia-2.jpg" alt="הלובי" loading="lazy" />
+            <img src="files/gal-melia-3.jpg" alt="אזור הישיבה בלובי" loading="lazy" />
+            <img src="files/gal-melia-4.jpg" alt="הבריכה" loading="lazy" />
+            <img src="files/gal-melia-5.jpg" alt="הבריכה בערב" loading="lazy" />
+            <img src="files/gal-melia-6.jpg" alt="ביתני הבריכה" loading="lazy" />
+            <img src="files/gal-melia-7.jpg" alt="בר הגג עם נוף לעיר" loading="lazy" />
+            <img src="files/gal-melia-8.jpg" alt="המסעדה" loading="lazy" />
+            <img src="files/gal-melia-9.jpg" alt="חדר הרחצה" loading="lazy" />
+            <img src="files/gal-melia-10.jpg" alt="פרטים בחדר" loading="lazy" />
+          </div>
         </li>
         <li class="p-3 bg-gray-50 rounded-lg shadow-sm">
           <img src="files/hotel-yoma-pai.jpg" alt="מלון Yoma בפאי" class="w-full rounded-md shadow-sm mb-3" style="height: 240px; object-fit: cover; object-position: center 40%;" />
@@ -992,6 +1022,12 @@
           <div class="text-sm text-gray-700 mt-1"><strong>🕍 בית חב״ד:</strong> בית חב״ד פאי – <strong>כרבע שעה הליכה</strong> למרכז העיירה.</div>
           <div class="text-sm text-gray-600 mt-1">17/01–19/01 (2 לילות)</div>
           <div class="text-sm text-gray-600 mt-1">כלול בטיול הכשר לפאי</div>
+          <button type="button" class="hotel-gallery-btn" aria-expanded="false" aria-controls="gal-yoma">📷 <span class="lbl">תמונות נוספות</span></button>
+          <div id="gal-yoma" class="hotel-gallery" hidden>
+            <img src="files/gal-yoma-3.jpg" alt="הבריכה של Yoma עם נוף להרים" loading="lazy" />
+            <img src="files/gal-yoma-2.jpg" alt="מבנה המלון והבריכה ב-Yoma" loading="lazy" />
+            <img src="files/gal-yoma-1.jpg" alt="הבריכה של Yoma בשעת ערב" loading="lazy" />
+          </div>
         </li>
         <li class="p-3 bg-gray-50 rounded-lg shadow-sm">
           <img src="files/hotel-lebis-exterior.jpg" alt="מלון Le Bis Hotel" class="w-full mb-3 rounded-md shadow-sm" style="height: 240px; object-fit: cover; object-position: center 35%;" />
@@ -1004,6 +1040,13 @@
           <div class="text-sm text-gray-600 mt-1">צ׳ק־אין: 14:00 | צ׳ק־אאוט: 12:00</div>
           <div class="text-sm text-gray-600 mt-1">כתובת: <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Changklan Road, Changklan<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span> | טל': <span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+66-92-775-7895<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
           <div class="text-sm text-gray-600 mt-2">מספר הזמנה: <span class="copyable" role="button" tabindex="0" aria-label="העתק מספר הזמנה ללוח">951212<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+          <button type="button" class="hotel-gallery-btn" aria-expanded="false" aria-controls="gal-lebis">📷 <span class="lbl">תמונות נוספות</span></button>
+          <div id="gal-lebis" class="hotel-gallery" hidden>
+            <img src="files/gal-lebis-1.jpg" alt="חזית המלון בערב" loading="lazy" />
+            <img src="files/gal-lebis-2.jpg" alt="הבריכה ובניין המלון" loading="lazy" />
+            <img src="files/gal-lebis-3.jpg" alt="הכניסה והגינה" loading="lazy" />
+            <img src="files/gal-lebis-4.jpg" alt="הלובי" loading="lazy" />
+          </div>
         </li>
         <li class="p-3 bg-gray-50 rounded-lg shadow-sm">
           <img src="files/hotel-murraya-pool.jpg" alt="מלון Le Murraya Boutique Hotel" class="w-full mb-3 rounded-md shadow-sm" style="height: 240px; object-fit: cover; object-position: center;" />
@@ -1015,6 +1058,18 @@
           <div class="text-sm text-gray-600 mt-1">צ׳ק־אין: 14:00 | צ׳ק־אאוט: 12:00</div>
           <div class="text-sm text-gray-600 mt-1">כתובת: <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Moo 3, Chaweng<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span> | טל': <span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+66-77-414-558<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
           <div class="text-sm text-gray-600 mt-2">מספר הזמנה: <span class="copyable" role="button" tabindex="0" aria-label="העתק מספר הזמנה ללוח">949177<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+          <button type="button" class="hotel-gallery-btn" aria-expanded="false" aria-controls="gal-murraya">📷 <span class="lbl">תמונות נוספות</span></button>
+          <div id="gal-murraya" class="hotel-gallery" hidden>
+            <img src="files/gal-murraya-1.jpg" alt="הבריכה ובניין המלון" loading="lazy" />
+            <img src="files/gal-murraya-2.jpg" alt="נוף לבריכה מהמרפסת" loading="lazy" />
+            <img src="files/gal-murraya-3.jpg" alt="המסעדה מול הבריכה" loading="lazy" />
+            <img src="files/gal-murraya-4.jpg" alt="שביל בגינה הטרופית" loading="lazy" />
+            <img src="files/gal-murraya-5.jpg" alt="מרפסת עם נוף לירוק" loading="lazy" />
+            <img src="files/gal-murraya-6.jpg" alt="מרפסת עם נוף לבריכה" loading="lazy" />
+            <img src="files/gal-murraya-7.jpg" alt="חדר עם שלוש מיטות" loading="lazy" />
+            <img src="files/gal-murraya-8.jpg" alt="חדר עם שלוש מיטות – זווית נוספת" loading="lazy" />
+            <img src="files/gal-murraya-9.jpg" alt="מרפסת החדר" loading="lazy" />
+          </div>
         </li>
         <li class="p-3 bg-gray-50 rounded-lg shadow-sm">
           <img src="files/hotel-charm-pool.jpg" alt="מלון The Charm Resort Phuket" class="w-full mb-3 rounded-md shadow-sm" style="height: 240px; object-fit: cover; object-position: center;" />
@@ -1026,6 +1081,23 @@
           <div class="text-sm text-gray-600 mt-1">צ׳ק־אין: 15:00 | צ׳ק־אאוט: 12:00</div>
           <div class="text-sm text-gray-600 mt-1">כתובת: <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Thaweewong Road, Patong Beach<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span> | טל': <span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+66-76-318-300<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
           <div class="text-sm text-gray-600 mt-2">מספר הזמנה: <span class="copyable" role="button" tabindex="0" aria-label="העתק מספר הזמנה ללוח">949201<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+          <button type="button" class="hotel-gallery-btn" aria-expanded="false" aria-controls="gal-charm">📷 <span class="lbl">תמונות נוספות</span></button>
+          <div id="gal-charm" class="hotel-gallery" hidden>
+            <img src="files/gal-charm-1.jpg" alt="המלון בערב" loading="lazy" />
+            <img src="files/gal-charm-2.jpg" alt="בריכת הגג מלמעלה" loading="lazy" />
+            <img src="files/gal-charm-3.jpg" alt="בריכת האינפיניטי על הגג" loading="lazy" />
+            <img src="files/gal-charm-4.jpg" alt="הבריכה עם נוף לעיר" loading="lazy" />
+            <img src="files/gal-charm-5.jpg" alt="שקיעה מהבריכה" loading="lazy" />
+            <img src="files/gal-charm-6.jpg" alt="נוף לים מהבריכה" loading="lazy" />
+            <img src="files/gal-charm-7.jpg" alt="בריכת הגג ומפרץ פטונג" loading="lazy" />
+            <img src="files/gal-charm-8.jpg" alt="הבריכה בשעת אחר הצהריים" loading="lazy" />
+            <img src="files/gal-charm-9.jpg" alt="פינת ישיבה על הגג" loading="lazy" />
+            <img src="files/gal-charm-10.jpg" alt="ג׳קוזי במרפסת הסוויטה" loading="lazy" />
+            <img src="files/gal-charm-11.jpg" alt="סלון בסוויטה" loading="lazy" />
+            <img src="files/gal-charm-12.jpg" alt="סלון ומטבחון בסוויטה" loading="lazy" />
+            <img src="files/gal-charm-13.jpg" alt="חדר שינה" loading="lazy" />
+            <img src="files/gal-charm-14.jpg" alt="חדר רחצה" loading="lazy" />
+          </div>
         </li>
       </ul>
       <p class="text-base text-gray-700 mt-3">בצ׳ק־אין בטוקיו נדרשים דרכונים; ייתכן גם פיקדון בכרטיס אשראי, ומס עירוני משולם במקום. בתאילנד רוב המלונות גובים פיקדון בכרטיס אשראי בכניסה, שמוחזר ביציאה.</p>
@@ -1474,6 +1546,33 @@
         }, 1200); // Match the logo animation duration
       }, loadingDuration);
     });
+  </script>
+  <div id="galLightbox" role="dialog" aria-modal="true" aria-label="תמונה מוגדלת"><button type="button" aria-label="סגירה">×</button><img alt="" /></div>
+  <script>
+  (function () {
+    var lb = document.getElementById('galLightbox');
+    var lbImg = lb.querySelector('img');
+    var lastFocus = null;
+    function closeLb() { lb.classList.remove('open'); lbImg.removeAttribute('src'); if (lastFocus) lastFocus.focus(); }
+    lb.addEventListener('click', closeLb);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
+    document.querySelectorAll('.hotel-gallery-btn').forEach(function (btn) {
+      var gal = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!gal || !gal.querySelector('img')) { btn.remove(); if (gal) gal.remove(); return; }
+      btn.addEventListener('click', function () {
+        var open = gal.hidden;
+        gal.hidden = !open;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.querySelector('.lbl').textContent = open ? 'הסתרת התמונות' : 'תמונות נוספות';
+      });
+      gal.querySelectorAll('img').forEach(function (img) {
+        img.setAttribute('tabindex', '0');
+        function show() { lastFocus = img; lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open'); lb.querySelector('button').focus(); }
+        img.addEventListener('click', show);
+        img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } });
+      });
+    });
+  })();
   </script>
 </body>
 </html>
