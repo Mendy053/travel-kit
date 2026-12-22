@@ -1067,6 +1067,42 @@
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       const KIT_EXPIRY = new Date('2026-08-15T00:00:00+03:00');
+      // Offline: save the kit in the browser until KIT_EXPIRY (shared /sw.js at the site root)
+      (function setupOffline() {
+        if (!('serviceWorker' in navigator)) return;
+        if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
+        const m = location.pathname.match(/\/(kit_[A-Za-z0-9]+)/);
+        if (!m) return;
+        const kit = m[1].toLowerCase();
+        const expired = new Date() >= KIT_EXPIRY;
+        navigator.serviceWorker.register('/sw.js', { scope: '/' }).then(() => navigator.serviceWorker.ready).then((reg) => {
+          if (!reg.active) return;
+          if (expired) { reg.active.postMessage({ type: 'ho-purge-kit', kit: kit }); return; }
+          const urls = new Set([location.href.split('#')[0], new URL('bkg.jpg', location.href).href]);
+          document.querySelectorAll('img[src], script[src]').forEach((el) => urls.add(el.src));
+          document.querySelectorAll('link[rel="stylesheet"][href]').forEach((el) => urls.add(el.href));
+          document.querySelectorAll('a[href]').forEach((a) => {
+            const u = new URL(a.href, location.href);
+            if (u.origin === location.origin && u.pathname.toLowerCase().startsWith('/' + kit + '/')) urls.add(u.href.split('#')[0]);
+          });
+          document.querySelectorAll('style').forEach((st) => {
+            (st.textContent.match(/url\(\s*['"]?https:\/\/[^'")\s]+/g) || []).forEach((u) => urls.add(u.replace(/^url\(\s*['"]?/, '')));
+          });
+          navigator.serviceWorker.addEventListener('message', (e) => {
+            const d = e.data || {};
+            if (d.type !== 'ho-kit-cached' || d.kit !== kit || !d.saved) return;
+            let shown = false;
+            try { shown = localStorage.getItem('hoOffline_' + kit) === '1'; localStorage.setItem('hoOffline_' + kit, '1'); } catch (err) {}
+            const toast = document.getElementById('copyToast');
+            if (shown || !toast) return;
+            toast.textContent = '✓ הקיט נשמר במכשיר וזמין גם בלי אינטרנט';
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 4000);
+          });
+          const images = Array.from(document.querySelectorAll('img[src]')).map((el) => el.src).filter((u) => !u.startsWith(location.origin));
+          reg.active.postMessage({ type: 'ho-cache-kit', kit: kit, expiry: KIT_EXPIRY.toISOString(), urls: Array.from(urls), images: images });
+        }).catch(() => {});
+      })();
       // Always open the kit from the top (no restored or mid-loading scroll position)
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       document.documentElement.style.overflow = 'hidden';

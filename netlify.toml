@@ -1,7 +1,8 @@
 [build]
   publish = "."
 
-# Allow-list: only kit_* folders and the shared utility/admin pages are
+# Allow-list: only kit_* folders, the shared offline service worker (/sw.js)
+# and the shared utility/admin pages are
 # publicly reachable. Everything else (including real files like
 # CLAUDE.md, netlify.toml, app/*) force-redirects to 404.html.
 # Note: /projects.html has its own passcode gate (client-side, not a
@@ -28,6 +29,11 @@
   status = 200
 
 [[redirects]]
+  from = "/sw.js"
+  to = "/sw.js"
+  status = 200
+
+[[redirects]]
   from = "/projects.html"
   to = "/projects.html"
   status = 200
@@ -37,3 +43,9 @@
   to = "/404.html"
   status = 404
   force = true
+
+# The offline service worker must never be served stale.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
