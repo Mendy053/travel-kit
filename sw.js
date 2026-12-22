@@ -87,8 +87,27 @@ self.addEventListener('fetch', (e) => {
     if (kit) e.respondWith(handleKit(e, req, url, kit));
   } else if (CDN_HOSTS.includes(url.hostname)) {
     e.respondWith(handleCdn(e, req));
+  } else if (req.destination === 'image' && url.protocol === 'https:') {
+    e.respondWith(handleExternalImage(req));
   }
 });
+
+/* Photos a kit embeds from other sites: network first, saved copy when offline. */
+async function handleExternalImage(req) {
+  const fromNetwork = fetch(req);
+  fromNetwork.catch(() => {});
+  try {
+    return await withTimeout(fromNetwork, NETWORK_TIMEOUT_MS);
+  } catch (err) {
+    for (const name of await caches.keys()) {
+      if (!name.startsWith(KIT_PREFIX)) continue;
+      if (!(await liveCache(name.slice(KIT_PREFIX.length)))) continue;
+      const hit = await (await caches.open(name)).match(req.url);
+      if (hit) return hit;
+    }
+    return fromNetwork;
+  }
+}
 
 async function handleKit(e, req, url, kit) {
   const cache = await liveCache(kit);
@@ -196,6 +215,11 @@ async function cacheKit(d, client) {
           if (res.ok) { await cache.put(key, res); saved++; } else failed++;
         } else if (CDN_HOSTS.includes(url.hostname)) {
           await cacheCdnUrl(cdn, url.href);
+        } else if (url.protocol === 'https:' && d.images && d.images.includes(u)) {
+          // Photo from another site: kept in the kit's own cache (deleted with the kit).
+          if (await cache.match(url.href)) { saved++; continue; }
+          const res = await fetch(url.href, { mode: 'no-cors', credentials: 'omit' });
+          await cache.put(url.href, res); saved++;
         }
       } catch (err) { failed++; }
     }

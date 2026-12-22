@@ -1559,7 +1559,9 @@
             const u = new URL(a.href, location.href);
             if (u.origin === location.origin && u.pathname.toLowerCase().startsWith('/' + kit + '/')) urls.add(u.href.split('#')[0]);
           });
-          urls.add('https://fonts.googleapis.com/css2?family=Varela+Round&display=swap');
+          document.querySelectorAll('style').forEach((st) => {
+            (st.textContent.match(/url\(\s*['"]?https:\/\/[^'")\s]+/g) || []).forEach((u) => urls.add(u.replace(/^url\(\s*['"]?/, '')));
+          });
           navigator.serviceWorker.addEventListener('message', (e) => {
             const d = e.data || {};
             if (d.type !== 'ho-kit-cached' || d.kit !== kit || !d.saved) return;
@@ -1571,7 +1573,8 @@
             toast.classList.add('show');
             setTimeout(() => toast.classList.remove('show'), 4000);
           });
-          reg.active.postMessage({ type: 'ho-cache-kit', kit: kit, expiry: KIT_EXPIRY.toISOString(), urls: Array.from(urls) });
+          const images = Array.from(document.querySelectorAll('img[src]')).map((el) => el.src).filter((u) => !u.startsWith(location.origin));
+          reg.active.postMessage({ type: 'ho-cache-kit', kit: kit, expiry: KIT_EXPIRY.toISOString(), urls: Array.from(urls), images: images });
         }).catch(() => {});
       })();
       // Always open the kit from the top (no restored or mid-loading scroll position)
