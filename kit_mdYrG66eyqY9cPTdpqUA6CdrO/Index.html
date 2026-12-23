@@ -426,6 +426,16 @@
       font-size: 18px; line-height: 1; cursor: pointer; color: #6b7280; padding: 6px; border-radius: 6px;
     }
     #sectionNavClose:hover, #sectionNavClose:focus { color: #1f2937; background: #f3f4f6; outline: 2px solid #0e7490; }
+    .hotel-gallery-btn { display:inline-flex; align-items:center; gap:6px; margin-top:10px; padding:6px 14px; border:1.5px solid #0e7490; color:#0e7490; background:#fff; border-radius:9999px; font-size:0.95rem; font-weight:600; cursor:pointer; }
+    .hotel-gallery-btn:hover, .hotel-gallery-btn:focus-visible { background:#ecfeff; outline:none; box-shadow:0 0 0 3px rgba(14,116,144,.25); }
+    .hotel-gallery { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:10px; }
+    .hotel-gallery[hidden] { display:none; }
+    .hotel-gallery img { width:100%; height:150px; object-fit:cover; border-radius:6px; cursor:zoom-in; }
+    @media (min-width:768px) { .hotel-gallery { grid-template-columns:repeat(3,1fr); } .hotel-gallery img { height:170px; } }
+    #galLightbox { position:fixed; inset:0; background:rgba(0,0,0,.88); display:none; align-items:center; justify-content:center; z-index:10000; padding:16px; }
+    #galLightbox.open { display:flex; }
+    #galLightbox img { max-width:100%; max-height:88vh; border-radius:8px; cursor:zoom-out; }
+    #galLightbox button { position:absolute; top:12px; left:12px; background:#fff; color:#111; border:0; border-radius:9999px; width:40px; height:40px; font-size:22px; line-height:40px; cursor:pointer; }
   </style>
   <style id="a11y-styles">
     #a11y-toggle {
@@ -894,6 +904,34 @@
           <div class="text-sm text-gray-600 mt-2">מספר הזמנה: <span class="copyable" role="button" tabindex="0" aria-label="העתק מספר הזמנה ללוח">421143104<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span> | אורחים: Uriel Hury, Roni Rivka Hury</div>
           <div class="text-sm text-gray-600 mt-1">פיקדון: 550 לארי לחדר לכל השהות. המלון רשאי לגבות בהגעה מסים ואגרות נוספים</div>
           <a href="files/421143104-paragraph-tbilisi.pdf" target="_blank" class="text-blue-700 hover:underline mt-2 inline-block">פתח קובץ הזמנה</a>
+          <div><button type="button" class="hotel-gallery-btn" aria-expanded="false" aria-controls="gal-paragraph">📷 <span class="lbl">תמונות נוספות</span></button></div>
+          <div id="gal-paragraph" class="hotel-gallery" hidden>
+            <img src="files/gal-paragraph-1.jpg" alt="Paragraph – הכניסה למלון" loading="lazy" />
+            <img src="files/gal-paragraph-2.jpg" alt="Paragraph – חזית המלון" loading="lazy" />
+            <img src="files/gal-paragraph-3.jpg" alt="Paragraph – הבריכה על הגג עם נוף לעיר" loading="lazy" />
+            <img src="files/gal-paragraph-4.jpg" alt="Paragraph – המרפסת בחוץ" loading="lazy" />
+            <img src="files/gal-paragraph-5.jpg" alt="Paragraph – הלובי" loading="lazy" />
+            <img src="files/gal-paragraph-6.jpg" alt="Paragraph – פינת ישיבה בלובי" loading="lazy" />
+            <img src="files/gal-paragraph-7.jpg" alt="Paragraph – הבר בלובי" loading="lazy" />
+            <img src="files/gal-paragraph-8.jpg" alt="Paragraph – הלאונג׳" loading="lazy" />
+            <img src="files/gal-paragraph-9.jpg" alt="Paragraph – המסעדה" loading="lazy" />
+            <img src="files/gal-paragraph-10.jpg" alt="Paragraph – הבר בקומה העליונה עם נוף לעיר" loading="lazy" />
+            <img src="files/gal-paragraph-11.jpg" alt="Paragraph – הלאונג׳ בקומה העליונה" loading="lazy" />
+            <img src="files/gal-paragraph-12.jpg" alt="Paragraph – טרקלין" loading="lazy" />
+            <img src="files/gal-paragraph-13.jpg" alt="Paragraph – הבריכה המקורה בספא" loading="lazy" />
+            <img src="files/gal-paragraph-14.jpg" alt="Paragraph – הבריכה המקורה בערב" loading="lazy" />
+            <img src="files/gal-paragraph-15.jpg" alt="Paragraph – סאונה עם נוף לעיר" loading="lazy" />
+            <img src="files/gal-paragraph-16.jpg" alt="Paragraph – סאונת מלח" loading="lazy" />
+            <img src="files/gal-paragraph-17.jpg" alt="Paragraph – חמאם" loading="lazy" />
+            <img src="files/gal-paragraph-18.jpg" alt="Paragraph – חדר אדים" loading="lazy" />
+            <img src="files/gal-paragraph-19.jpg" alt="Paragraph – חדר טיפולים זוגי" loading="lazy" />
+            <img src="files/gal-paragraph-20.jpg" alt="Paragraph – חדר הכושר" loading="lazy" />
+            <img src="files/gal-paragraph-21.jpg" alt="Paragraph – חדר היוגה" loading="lazy" />
+            <img src="files/gal-paragraph-22.jpg" alt="Paragraph – חדר Deluxe" loading="lazy" />
+            <img src="files/gal-paragraph-23.jpg" alt="Paragraph – חדר Deluxe" loading="lazy" />
+            <img src="files/gal-paragraph-24.jpg" alt="Paragraph – פינת קפה בחדר" loading="lazy" />
+            <img src="files/gal-paragraph-25.jpg" alt="Paragraph – חדר הרחצה" loading="lazy" />
+          </div>
         </li>
       </ul>
       <div class="text-sm text-gray-600 mt-3">בשתי ההזמנות: כל שינוי נחשב כביטול והזמנה חדשה, והגעה אחרי 18:00 מחייבת הודעה מראש למלון.</div>
@@ -1253,6 +1291,33 @@
         }, 1200); // Match the logo animation duration
       }, loadingDuration);
     });
+  </script>
+  <div id="galLightbox" role="dialog" aria-modal="true" aria-label="תמונה מוגדלת"><button type="button" aria-label="סגירה">×</button><img alt="" /></div>
+  <script>
+  (function () {
+    var lb = document.getElementById('galLightbox');
+    var lbImg = lb.querySelector('img');
+    var lastFocus = null;
+    function closeLb() { lb.classList.remove('open'); lbImg.removeAttribute('src'); if (lastFocus) lastFocus.focus(); }
+    lb.addEventListener('click', closeLb);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
+    document.querySelectorAll('.hotel-gallery-btn').forEach(function (btn) {
+      var gal = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!gal || !gal.querySelector('img')) { btn.remove(); if (gal) gal.remove(); return; }
+      btn.addEventListener('click', function () {
+        var open = gal.hidden;
+        gal.hidden = !open;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.querySelector('.lbl').textContent = open ? 'הסתרת התמונות' : 'תמונות נוספות';
+      });
+      gal.querySelectorAll('img').forEach(function (img) {
+        img.setAttribute('tabindex', '0');
+        function show() { lastFocus = img; lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open'); lb.querySelector('button').focus(); }
+        img.addEventListener('click', show);
+        img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } });
+      });
+    });
+  })();
   </script>
 </body>
 </html>
