@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:title" content="ז׳נבה 2027" />
+  <meta property="og:description" content="קיט טיול – ז׳נבה 2027" />
+  <meta property="og:image" content="bkg.jpg" />
+  <title>קיט טיול | ז׳נבה 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Google Fonts - Varela Round for Hebrew */
+    @import url('https://fonts.googleapis.com/css2?family=Varela+Round&display=swap');
+    body {
+      font-family: 'Varela Round', sans-serif;
+      /* Default text direction for Hebrew */
+      direction: rtl;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+    }
+    /* Selection allowed only on titles/names/addresses - not on descriptive body text */
+    h1, h2, h3, h4, strong, .font-bold, .font-semibold, .copyable {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      user-select: text;
+    }
+
+    /* Loading Screen Styles */
+    .loading-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+    }
+
+    .loading-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      position: absolute;
+      top: 55%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .loading-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loading-logo {
+      position: fixed;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background-color: #A89B73;
+      padding: 3px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      z-index: 10000;
+      transition: all 1.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+    }
+
+    .loading-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .loading-logo.animating {
+      top: 20px;
+      left: 5%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 80px;
+      padding: 1.5px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    .loading-logo.fade-out {
+      opacity: 0;
+      transition: opacity 0.3s ease-out;
+    }
+
+    .loading-bar-container {
+      width: 200px;
+      height: 4px;
+      background-color: #e0e0e0;
+      border-radius: 2px;
+      overflow: visible;
+      margin-bottom: 30px;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    .loading-bar {
+      height: 100%;
+      background: transparent;
+      border-radius: 2px;
+      width: 100%;
+    }
+
+    .loading-plane {
+      position: absolute;
+      top: -8px;
+      right: 200px;
+      color: #A89B73;
+      font-size: 16px;
+      animation: plane-move var(--loading-duration, 3s) linear forwards;
+    }
+
+    @keyframes plane-move {
+      from {
+        right: 200px;
+      }
+      to {
+        right: -5px;
+      }
+    }
+
+    .loading-text {
+      color: #666;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    /* Main content - hidden initially */
+    .main-content {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease-out;
+    }
+
+    .main-content.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom styles for the header background image */
+    .header-bg {
+      background-image: url('bkg.jpg');
+      background-position: center center;
+      background-size: cover;
+      position: relative;
+    }
+    .header-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.65));
+      border-radius: inherit;
+    }
+    /* Logo styling */
+    .logo-container {
+      position: absolute;
+      top: 20px;
+      left: 5%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background-color: #A89B73;
+      padding: 1.5px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      margin-bottom: 200px;
+      opacity: 0;
+      transition: opacity 0.3s ease-in;
+    }
+
+    .logo-container.visible {
+      opacity: 1;
+    }
+    .logo-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+    /* Contact info styling */
+    .contact-info {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background-color: rgba(0,0,0,0.45);
+      color: white;
+      padding: 5px 15px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    /* Keyframe animation for fade-in effect */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.7s ease-in-out;
+    }
+    /* Custom styles from the user's provided HTML */
+    .tag {
+      display: inline-block;
+      background: #e1f5fe;
+      color: #0277bd;
+      padding: 0.2em 0.6em;
+      border-radius: 6px;
+      font-size: 0.85em;
+      margin-right: 0.5em; /* Adjusted for RTL */
+    }
+    a {
+      color: #007b9e;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    h1{
+      color: white;
+  -webkit-text-stroke: 0.5px #A89B73;
+    }
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.8em;
+        color: white;
+  -webkit-text-stroke: 0.5px #A89B73;
+      }
+      main {
+        padding: 1em;
+      }
+      .logo-container {
+        width: 60px;
+        height: 60px;
+        top: 15px;
+        left: 50%;
+      }
+      .contact-info {
+        font-size: 12px;
+        bottom: 15px;
+        right: 15px;
+        padding: 4px 12px;
+      }
+      .loading-logo {
+        width: 120px;
+        height: 120px;
+        top: 35%;
+      }
+      .loading-logo.animating {
+        width: 60px;
+        height: 60px;
+        top: 15px;
+        left: 50%;
+      }
+      .loading-content {
+        top: 50%;
+        gap: 8px;
+      }
+    }
+
+    /* AI Disclaimer Modal */
+    .ai-disclaimer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.55);
+      z-index: 10001;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+    }
+    .ai-disclaimer-overlay.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+    .ai-disclaimer-box {
+      background: white;
+      border-radius: 16px;
+      padding: 28px 24px;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .ai-disclaimer-icon {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    .ai-disclaimer-text {
+      font-size: 16px;
+      color: #333;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .ai-disclaimer-button {
+      background-color: #756c50;
+      color: white;
+      border: none;
+      padding: 10px 32px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: 'Varela Round', sans-serif;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    .ai-disclaimer-button:hover {
+      background-color: #645d45;
+    }
+
+    /* Copy-to-clipboard fields */
+    .copyable {
+      cursor: pointer;
+      border-bottom: 1px dashed #0e7490;
+      border-radius: 3px;
+      transition: background-color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .copyable:hover, .copyable:focus {
+      background-color: rgba(14, 116, 144, 0.1);
+      outline: none;
+    }
+    .copyable:active {
+      background-color: rgba(14, 116, 144, 0.2);
+    }
+    .copyable svg {
+      flex-shrink: 0;
+      opacity: 0.6;
+    }
+    #copyToast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1f2937;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 10060;
+    }
+    #copyToast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Discourage casual saving/copying of images */
+    img {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      user-drag: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* Hints that a wide table can be scrolled sideways on narrow screens */
+    @keyframes tableScrollHint {
+      0%, 100% { transform: translateX(0); opacity: 0.5; }
+      50% { transform: translateX(8px); opacity: 1; }
+    }
+    .table-scroll-hint {
+      display: none;
+      text-align: center;
+      color: #0e7490;
+      font-size: 20px;
+      min-height: 20px;
+      margin-top: 2px;
+      animation: tableScrollHint 1.3s ease-in-out infinite;
+    }
+    @media (max-width: 640px) {
+      .table-scroll-hint { display: block; }
+    }
+    /* Floating quick-navigation menu (shown once the header image scrolls out of view) */
+    #sectionNavToggle {
+      position: fixed; top: 16px; left: 16px; z-index: 10050;
+      width: 52px; height: 52px; border-radius: 50%;
+      background-color: #1b3a3a; color: #d9be93; border: 2px solid #a08050;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      font-size: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      padding: 0;
+      transition: opacity 0.2s ease-in-out, background-color 0.2s;
+    }
+    #sectionNavToggle[hidden] { display: none; }
+    #sectionNavToggle:hover, #sectionNavToggle:focus { background-color: #142d2d; outline: 3px solid #a08050; outline-offset: 2px; }
+    #sectionNavPanel {
+      position: fixed; top: 78px; left: 16px; z-index: 10050;
+      width: 280px; max-width: calc(100vw - 32px); max-height: calc(100vh - 100px); overflow-y: auto;
+      background: #fff; border-radius: 14px; box-shadow: 0 10px 34px rgba(0,0,0,0.35);
+      border-top: 4px solid #a08050;
+      padding: 20px 16px 16px; display: none; direction: rtl;
+      font-family: 'Varela Round', sans-serif; color: #1f2937;
+    }
+    #sectionNavPanel.open { display: block; }
+    #sectionNavPanel h2 { font-size: 18px; font-weight: bold; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #e5e7eb; color: #1b3a3a; }
+    .section-nav-link {
+      display: block; width: 100%; text-align: right; padding: 11px 14px; margin-bottom: 8px;
+      background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 10px;
+      cursor: pointer; font-size: 15px; color: #1f2937; font-family: inherit;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .section-nav-link:hover, .section-nav-link:focus { background: #1b3a3a; color: #d9be93; border-color: #1b3a3a; outline: 2px solid #a08050; outline-offset: 1px; }
+    #sectionNavClose {
+      position: absolute; top: 10px; left: 10px; background: none; border: none;
+      font-size: 18px; line-height: 1; cursor: pointer; color: #6b7280; padding: 6px; border-radius: 6px;
+    }
+    #sectionNavClose:hover, #sectionNavClose:focus { color: #1f2937; background: #f3f4f6; outline: 2px solid #0e7490; }
+    /* Hotel extra-photos gallery */
+    .hotel-gallery-btn { display:inline-flex; align-items:center; gap:6px; margin-top:10px; padding:6px 14px; border:1.5px solid #0e7490; color:#0e7490; background:#fff; border-radius:9999px; font-size:0.95rem; font-weight:600; cursor:pointer; }
+    .hotel-gallery-btn:hover, .hotel-gallery-btn:focus-visible { background:#ecfeff; outline:none; box-shadow:0 0 0 3px rgba(14,116,144,.25); }
+    .hotel-gallery { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:10px; }
+    .hotel-gallery[hidden] { display:none; }
+    .hotel-gallery img { width:100%; height:150px; object-fit:cover; border-radius:6px; cursor:zoom-in; }
+    @media (min-width:768px) { .hotel-gallery { grid-template-columns:repeat(3,1fr); } .hotel-gallery img { height:170px; } }
+    #galLightbox { position:fixed; inset:0; background:rgba(0,0,0,.88); display:none; align-items:center; justify-content:center; z-index:10000; padding:16px; }
+    #galLightbox.open { display:flex; }
+    #galLightbox img { max-width:100%; max-height:88vh; border-radius:8px; cursor:zoom-out; }
+    #galLightbox button { position:absolute; top:12px; left:12px; background:#fff; color:#111; border:0; border-radius:9999px; width:40px; height:40px; font-size:22px; line-height:40px; cursor:pointer; }
+  </style>
+  <style id="a11y-styles">
+    #a11y-toggle {
+      position: fixed; bottom: 16px; left: 16px; z-index: 10050;
+      width: 52px; height: 52px; border-radius: 50%;
+      background-color: #756c50; color: #fff; border: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      font-size: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      padding: 0;
+    }
+    #a11y-toggle:hover, #a11y-toggle:focus { background-color: #645d45; outline: 3px solid #0e7490; outline-offset: 2px; }
+    #a11y-panel {
+      position: fixed; bottom: 78px; left: 16px; z-index: 10050;
+      width: 280px; max-width: calc(100vw - 32px);
+      background: #fff; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+      padding: 18px 16px 16px; display: none; direction: rtl;
+      font-family: 'Varela Round', sans-serif; color: #1f2937;
+    }
+    #a11y-panel.open { display: block; }
+    #a11y-panel h2 { font-size: 18px; font-weight: bold; margin-bottom: 12px; color: #0e7490; }
+    .a11y-btn {
+      display: flex; align-items: center; gap: 8px; width: 100%;
+      text-align: right; padding: 10px 12px; margin-bottom: 8px;
+      background: #f3f4f6; border: 1px solid #d1d5db; border-radius: 8px;
+      cursor: pointer; font-size: 15px; color: #1f2937; font-family: inherit;
+    }
+    .a11y-btn:hover, .a11y-btn:focus { background: #e5e7eb; outline: 2px solid #0e7490; }
+    .a11y-btn[aria-pressed="true"] { background: #5c5540; color: #fff; border-color: #5c5540; }
+    .a11y-btn[aria-pressed="true"]:hover, .a11y-btn[aria-pressed="true"]:focus { background: #46402f; }
+    #a11y-close {
+      position: absolute; top: 10px; left: 10px; background: none; border: none;
+      font-size: 18px; line-height: 1; cursor: pointer; color: #6b7280; padding: 6px;
+    }
+    #a11y-close:hover, #a11y-close:focus { color: #1f2937; outline: 2px solid #0e7490; }
+    .a11y-statement-link { text-align: center; justify-content: center; text-decoration: none !important; }
+
+    html.a11y-fs-2 { font-size: 112.5%; }
+    html.a11y-fs-3 { font-size: 125%; }
+    html.a11y-fs-4 { font-size: 137.5%; }
+
+    html.a11y-contrast body,
+    html.a11y-contrast body :not(#a11y-toggle):not(#a11y-toggle *):not(#a11y-panel):not(#a11y-panel *) {
+      background-color: #000 !important;
+      background-image: none !important;
+      color: #fff !important;
+      border-color: #555 !important;
+    }
+    html.a11y-contrast body a:not(#a11y-panel a) { color: #ffeb3b !important; }
+    html.a11y-contrast body img:not(#a11y-panel img) { filter: grayscale(1) contrast(1.2); }
+
+    html.a11y-links a:not(#a11y-panel a) {
+      text-decoration: underline !important;
+      font-weight: bold !important;
+      background-color: #fff59d !important;
+      color: #000 !important;
+    }
+
+    html.a11y-no-motion *, html.a11y-no-motion *::before, html.a11y-no-motion *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  </style>
+</head>
+<body class="bg-blue-50 text-gray-800 antialiased">
+  <!-- Accessibility Toolbar (IS 5568 / WCAG 2.1 AA) -->
+  <button id="a11y-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="a11y-panel" aria-label="תפריט נגישות" title="תפריט נגישות"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="7.2" r="1.9"/><path d="M12 9.6c-2.7 0-5.9.6-5.9 2.2 0 .6.5 1 1.1 1 1-.1 2.3-.5 3.3-.6l-.6 2.3-3 3.4c-.4.5-.4 1.2.1 1.6.5.4 1.2.4 1.6-.1l2.4-2.8h1.9l2.4 2.8c.4.5 1.1.5 1.6.1.5-.4.5-1.1.1-1.6l-3-3.4-.6-2.3c1 .1 2.3.5 3.3.6.6 0 1.1-.4 1.1-1 0-1.6-3.2-2.2-5.9-2.2z"/></svg></button>
+  <div id="a11y-panel" role="dialog" aria-label="אפשרויות נגישות">
+    <button id="a11y-close" type="button" aria-label="סגירת תפריט נגישות">✕</button>
+    <h2>נגישות</h2>
+    <button class="a11y-btn" id="a11y-inc-font" type="button" aria-pressed="false">א+ הגדלת טקסט</button>
+    <button class="a11y-btn" id="a11y-dec-font" type="button" aria-pressed="false">א- הקטנת טקסט</button>
+    <button class="a11y-btn" id="a11y-contrast" type="button" aria-pressed="false">◐ ניגודיות גבוהה</button>
+    <button class="a11y-btn" id="a11y-links" type="button" aria-pressed="false">🔗 הדגשת קישורים</button>
+    <button class="a11y-btn" id="a11y-motion" type="button" aria-pressed="false">⏸ עצירת אנימציות</button>
+    <button class="a11y-btn" id="a11y-reset" type="button" aria-pressed="false">↺ איפוס הגדרות</button>
+    <a href="accessibility-statement.html" class="a11y-btn a11y-statement-link">📄 הצהרת נגישות</a>
+  </div>
+  <script>
+  (function() {
+    var html = document.documentElement;
+    var fsLevel = 1;
+    var STORAGE_KEY = 'a11yPrefs';
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          fsLevel: fsLevel,
+          contrast: html.classList.contains('a11y-contrast'),
+          links: html.classList.contains('a11y-links'),
+          motion: html.classList.contains('a11y-no-motion')
+        }));
+      } catch (e) {}
+    }
+
+    function applyFontSize() {
+      html.classList.remove('a11y-fs-2', 'a11y-fs-3', 'a11y-fs-4');
+      if (fsLevel > 1) html.classList.add('a11y-fs-' + fsLevel);
+    }
+
+    function updatePressed(id, state) {
+      var btn = document.getElementById(id);
+      if (btn) btn.setAttribute('aria-pressed', state ? 'true' : 'false');
+    }
+
+    function loadState() {
+      try {
+        var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        fsLevel = saved.fsLevel || 1;
+        applyFontSize();
+        if (saved.contrast) { html.classList.add('a11y-contrast'); updatePressed('a11y-contrast', true); }
+        if (saved.links) { html.classList.add('a11y-links'); updatePressed('a11y-links', true); }
+        if (saved.motion) { html.classList.add('a11y-no-motion'); updatePressed('a11y-motion', true); }
+      } catch (e) {}
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      var toggleBtn = document.getElementById('a11y-toggle');
+      var panel = document.getElementById('a11y-panel');
+      var closeBtn = document.getElementById('a11y-close');
+
+      loadState();
+
+      function openPanel() {
+        panel.classList.add('open');
+        toggleBtn.setAttribute('aria-expanded', 'true');
+        closeBtn.focus();
+      }
+      function closePanel() {
+        panel.classList.remove('open');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        toggleBtn.focus();
+      }
+
+      toggleBtn.addEventListener('click', function() {
+        if (panel.classList.contains('open')) closePanel(); else openPanel();
+      });
+      closeBtn.addEventListener('click', closePanel);
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && panel.classList.contains('open')) closePanel();
+      });
+
+      document.getElementById('a11y-inc-font').addEventListener('click', function() {
+        fsLevel = Math.min(fsLevel + 1, 4);
+        applyFontSize();
+        saveState();
+      });
+      document.getElementById('a11y-dec-font').addEventListener('click', function() {
+        fsLevel = Math.max(fsLevel - 1, 1);
+        applyFontSize();
+        saveState();
+      });
+      document.getElementById('a11y-contrast').addEventListener('click', function() {
+        var active = html.classList.toggle('a11y-contrast');
+        updatePressed('a11y-contrast', active);
+        saveState();
+      });
+      document.getElementById('a11y-links').addEventListener('click', function() {
+        var active = html.classList.toggle('a11y-links');
+        updatePressed('a11y-links', active);
+        saveState();
+      });
+      document.getElementById('a11y-motion').addEventListener('click', function() {
+        var active = html.classList.toggle('a11y-no-motion');
+        updatePressed('a11y-motion', active);
+        saveState();
+      });
+      document.getElementById('a11y-reset').addEventListener('click', function() {
+        fsLevel = 1;
+        applyFontSize();
+        html.classList.remove('a11y-contrast', 'a11y-links', 'a11y-no-motion');
+        updatePressed('a11y-contrast', false);
+        updatePressed('a11y-links', false);
+        updatePressed('a11y-motion', false);
+        saveState();
+      });
+    });
+  })();
+  </script>
+  <!-- End Accessibility Toolbar -->
+
+  <!-- Floating quick-navigation menu -->
+  <button id="sectionNavToggle" type="button" hidden aria-haspopup="true" aria-expanded="false" aria-controls="sectionNavPanel" aria-label="ניווט מהיר בין הסעיפים" title="ניווט מהיר"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+  <div id="sectionNavPanel" role="dialog" aria-label="ניווט מהיר בין הסעיפים">
+    <button id="sectionNavClose" type="button" aria-label="סגירת תפריט הניווט">✕</button>
+    <h2>ניווט מהיר</h2>
+    <nav id="sectionNavList"></nav>
+  </div>
+  <script>
+  (function() {
+    document.addEventListener('DOMContentLoaded', function() {
+      var toggleBtn = document.getElementById('sectionNavToggle');
+      var panel = document.getElementById('sectionNavPanel');
+      var closeBtn = document.getElementById('sectionNavClose');
+      var listEl = document.getElementById('sectionNavList');
+      var header = document.querySelector('.header-bg');
+      if (!toggleBtn || !panel || !closeBtn || !listEl) return;
+
+      var sections = document.querySelectorAll('main > section');
+      sections.forEach(function(sec, idx) {
+        var heading = sec.querySelector('h2, h3');
+        if (!heading) return;
+        if (!sec.id) sec.id = 'section-nav-' + idx;
+        var link = document.createElement('button');
+        link.type = 'button';
+        link.className = 'section-nav-link';
+        link.textContent = heading.textContent.trim();
+        link.addEventListener('click', function() {
+          var noMotion = document.documentElement.classList.contains('a11y-no-motion');
+          sec.scrollIntoView({ behavior: noMotion ? 'auto' : 'smooth', block: 'start' });
+          closePanel();
+        });
+        listEl.appendChild(link);
+      });
+
+      function openPanel() {
+        panel.classList.add('open');
+        toggleBtn.setAttribute('aria-expanded', 'true');
+        closeBtn.focus();
+      }
+      function closePanel() {
+        panel.classList.remove('open');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      toggleBtn.addEventListener('click', function() {
+        if (panel.classList.contains('open')) closePanel(); else openPanel();
+      });
+      closeBtn.addEventListener('click', closePanel);
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && panel.classList.contains('open')) { closePanel(); toggleBtn.focus(); }
+      });
+      document.addEventListener('click', function(e) {
+        if (!panel.classList.contains('open')) return;
+        if (panel.contains(e.target) || toggleBtn.contains(e.target)) return;
+        closePanel();
+      });
+
+      if (header && 'IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              toggleBtn.setAttribute('hidden', '');
+              closePanel();
+            } else {
+              toggleBtn.removeAttribute('hidden');
+            }
+          });
+        }, { threshold: 0 });
+        observer.observe(header);
+      }
+    });
+  })();
+  </script>
+
+  <!-- Copy-to-clipboard for addresses / PNR / flight numbers etc. -->
+  <div id="copyToast" role="status" aria-live="polite"></div>
+  <script>
+  (function() {
+    var toast = document.getElementById('copyToast');
+    var toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { toast.classList.remove('show'); }, 2000);
+    }
+    function copyValue(el) {
+      var text = el.getAttribute('data-copy') || el.textContent.trim();
+      function done(ok) {
+        showToast(ok ? 'הועתק ללוח: ' + text : 'לא ניתן להעתיק');
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() { done(true); }, function() { done(false); });
+      } else {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          done(true);
+        } catch (e) {
+          done(false);
+        }
+      }
+    }
+    document.addEventListener('click', function(e) {
+      var el = e.target.closest('.copyable');
+      if (el) copyValue(el);
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var el = e.target.closest('.copyable');
+      if (el) { e.preventDefault(); copyValue(el); }
+    });
+
+    // Discourage casual saving/copying of images
+    document.addEventListener('contextmenu', function(e) {
+      if (e.target.tagName === 'IMG') e.preventDefault();
+    });
+    document.addEventListener('dragstart', function(e) {
+      if (e.target.tagName === 'IMG') e.preventDefault();
+    });
+  })();
+  </script>
+
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-content">
+      <div class="loading-bar-container">
+        <div class="loading-bar" id="loadingBar"></div>
+        <div class="loading-plane" id="loadingPlane">
+          <i class="fas fa-plane"></i>
+        </div>
+      </div>
+      <div class="loading-text">תכינו דרכונים...</div>
+    </div>
+  </div>
+
+  <!-- Loading Logo (separate from loading screen) -->
+  <div class="loading-logo" id="loadingLogo">
+    <img src="logo.jpg" alt="לוגו">
+  </div>
+
+  <!-- AI Disclaimer Modal -->
+  <div class="ai-disclaimer-overlay" id="aiDisclaimerOverlay">
+    <div class="ai-disclaimer-box">
+      <div class="ai-disclaimer-icon">⚠️</div>
+      <div class="ai-disclaimer-text">המידע בדף זה הופק בסיוע בינה מלאכותית ועשוי להכיל אי-דיוקים. יש לוודא מול הקבצים המקוריים שהתקבלו בסגירת הטיול, הספקים או H.O Travel.</div>
+      <button class="ai-disclaimer-button" id="aiDisclaimerConfirm">הבנתי</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content" id="mainContent">
+    <header class="header-bg h-72 flex items-center justify-center text-center text-white shadow-lg rounded-b-xl">
+      <div class="logo-container">
+        <img src="logo.jpg" alt="לוגו">
+      </div>
+      <div class="contact-info">
+        הודיה אוריאן • 054-8792582
+      </div>
+      <h1 class="text-4xl md:text-5xl font-bold drop-shadow-lg">ז׳נבה 2027</h1>
+    </header>
+
+    <main class="p-4 md:p-8 max-w-4xl mx-auto">
+
+    <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
+      <h2 class="text-3xl font-bold text-cyan-700 mb-6 flex items-center">
+        <span class="ml-2">🗺️</span> סיכום הטיול
+      </h2>
+      <p class="text-lg mb-3">שבוע בז׳נבה, 14 עד 21 בפברואר 2027: העיר והאגם, טיולי יום להרים ולעיירות סביב, ושבת בז׳נבה.</p>
+      <div class="overflow-x-auto mt-2">
+          <table class="min-w-full text-right text-sm">
+            <thead>
+              <tr class="bg-gray-100"><th class="px-3 py-2">תאריכים</th><th class="px-3 py-2">יעד</th><th class="px-3 py-2">לינה</th><th class="px-3 py-2">לילות</th></tr>
+            </thead>
+            <tbody>
+              <tr class="border-t"><td class="px-3 py-2">14/02</td><td class="px-3 py-2">טיסה תל אביב ← ז׳נבה</td><td class="px-3 py-2">–</td><td class="px-3 py-2">–</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">14/02–21/02</td><td class="px-3 py-2">ז׳נבה, שווייץ</td><td class="px-3 py-2">Adina Apartment Hotel Geneva</td><td class="px-3 py-2">7</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">21/02</td><td class="px-3 py-2">טיסה ז׳נבה ← תל אביב</td><td class="px-3 py-2">–</td><td class="px-3 py-2">–</td></tr>
+            </tbody>
+          </table>
+        </div>
+    </section>
+
+    <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
+      <h2 class="text-3xl font-bold text-cyan-700 mb-6 flex items-center">
+        <span class="ml-2">📆</span> מסלול מוצע יום אחר יום
+      </h2>
+      <p class="text-base mb-2">הצעה בלבד – אפשר להחליף בין הימים לפי מזג האוויר. טיולי ההרים הכי שווים ביום בהיר.</p>
+      <div class="overflow-x-auto mt-2">
+          <table class="min-w-full text-right text-sm">
+            <thead>
+              <tr class="bg-gray-100"><th class="px-3 py-2">תאריך</th><th class="px-3 py-2">יום</th><th class="px-3 py-2">מה עושים</th></tr>
+            </thead>
+            <tbody>
+              <tr class="border-t"><td class="px-3 py-2">14/02</td><td class="px-3 py-2">ראשון</td><td class="px-3 py-2">נחיתה 09:25. מניחים מזוודות במלון (צ׳ק־אין מ־15:00), ארוחת צהריים במוישי פלאפל, ואחר הצהריים טיילת האגם, הג׳ט ד׳או והגן האנגלי. החנויות בעיר סגורות בימי ראשון</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">15/02</td><td class="px-3 py-2">שני</td><td class="px-3 py-2">העיר העתיקה: קתדרלת סן פייר והמגדלים, חומת הרפורמציה ופארק הבסטיון. צהריים ב־Le Jardin הכשרה, ואחר הצהריים קרוז׳ (Carouge). קניות כשרות ב־Coop</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">16/02</td><td class="px-3 py-2">שלישי</td><td class="px-3 py-2">בבוקר CERN (קרוב מאוד למלון, בחינם). אחר הצהריים סיור באו״ם (בהזמנה מראש, עם דרכון) והכיסא השבור</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">17/02</td><td class="px-3 py-2">רביעי</td><td class="px-3 py-2">טיול יום לשאמוני ולאגוי די מידי (Aiguille du Midi) – ביום בהיר. חלופה: אנסי</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">18/02</td><td class="px-3 py-2">חמישי</td><td class="px-3 py-2">טיול יום למונטרה וטירת שיון, או לגרוייר ולמפעל השוקולד של קאייה. בערב קניות – ביום חמישי החנויות פתוחות עד 21:00</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">19/02</td><td class="px-3 py-2">שישי</td><td class="px-3 py-2">בוקר קצר: רכבל הסאלב או קניות אחרונות. אוספים את האוכל לשבת. הדלקת נרות בערך ב־17:49</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">20/02</td><td class="px-3 py-2">שבת</td><td class="px-3 py-2">שבת. הליכה רגועה בגנים ובטיילת למי שרוצה</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">21/02</td><td class="px-3 py-2">ראשון</td><td class="px-3 py-2">צ׳ק־אאוט עד 11:00, ויוצאים לשדה בסביבות 10:30 (4 דקות נסיעה). המראה 14:10</td></tr>
+            </tbody>
+          </table>
+        </div>
+    </section>
+
+    <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
+      <h2 class="text-3xl font-bold text-cyan-700 mb-6 flex items-center">
+        <span class="ml-2">✈️</span> טיסות – אל על
+      </h2>
+      <p class="text-base mb-2">כל הזמנים לפי שעון מקומי (שווייץ שעה אחת אחרי ישראל). הצ׳ק־אין של אל על בז׳נבה נפתח 3 שעות לפני ההמראה.</p>
+      <div class="overflow-x-auto mt-2">
+          <table class="min-w-full text-right text-sm">
+            <thead>
+              <tr class="bg-gray-100"><th class="px-3 py-2">תאריך</th><th class="px-3 py-2">טיסה</th><th class="px-3 py-2">מסלול</th><th class="px-3 py-2">המראה</th><th class="px-3 py-2">נחיתה</th></tr>
+            </thead>
+            <tbody>
+              <tr class="border-t"><td class="px-3 py-2">14/02</td><td class="px-3 py-2"><span class="copyable" role="button" tabindex="0" aria-label="העתק מספר טיסה ללוח">LY345<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td><td class="px-3 py-2">תל אביב (TLV) ← ז׳נבה (GVA)</td><td class="px-3 py-2">05:50</td><td class="px-3 py-2">09:25</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">21/02</td><td class="px-3 py-2"><span class="copyable" role="button" tabindex="0" aria-label="העתק מספר טיסה ללוח">LY342<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td><td class="px-3 py-2">ז׳נבה (GVA) ← תל אביב (TLV)</td><td class="px-3 py-2">14:10</td><td class="px-3 py-2">19:15</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="text-base text-cyan-800 font-medium mt-3 mb-2">✨ כל האוכל בטיסות אל על כשר. מי שרוצה ארוחה מהדרין או ארוחה מיוחדת – מזמינים מראש באתר אל על, לפחות 12 שעות לפני הטיסה.</div>
+      <div class="mt-3 p-3 bg-gray-50 rounded-lg">
+        <div class="font-semibold">בנחיתה בז׳נבה</div>
+        <div class="text-sm text-gray-600">שדה התעופה של ז׳נבה מחולק לצד שווייצרי ולצד צרפתי – יוצאים ביציאה של שווייץ (לא "France"). מאז 2025 פועלת בגבול מערכת הרישום האירופית החדשה (EES): בכניסה הראשונה סורקים טביעות אצבע ותמונת פנים, ובשעות עומס זה יכול לקחת זמן.</div>
+      </div>
+    </section>
+
+    <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
+      <h2 class="text-3xl font-bold text-cyan-700 mb-6 flex items-center">
+        <span class="ml-2">🛂</span> כניסה לשווייץ
+      </h2>
+        <ul class="list-disc pr-6 space-y-2 text-lg">
+          <li>דרכון בתוקף. ישראלים נכנסים לשווייץ בלי ויזה</li>
+          <li>בכניסה – רישום ביומטרי במערכת EES (טביעות אצבע ותמונה), פעם אחת</li>
+          <li>ETIAS (אישור נסיעה מקוון) עדיין לא נדרש בפברואר 2027 – לפי האיחוד האירופי הוא יתחיל לפעול רק ברבעון השני של 2027. כדאי לבדוק שוב לפני הטיסה</li>
+          <li>בטיולי יום לצרפת (שאמוני, אנסי, הסאלב) חייבים לקחת דרכון</li>
+        </ul>
+    </section>
+
+    <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
+      <h2 class="text-3xl font-bold text-cyan-700 mb-6 flex items-center">
+        <span class="ml-2">🏨</span> מלון
+      </h2>
+      <ul class="list-none p-0 space-y-3 text-lg">
+        <li class="p-3 bg-gray-50 rounded-lg shadow-sm">
+          <div class="font-semibold">Adina Apartment Hotel Geneva</div>
+          <div class="text-base text-cyan-800 font-medium mb-2">✨ מלון דירות חדש עם מטבחון בכל דירה (מקרר, כיריים, מיקרוגל ומדיח) – נוח מאוד למי ששומר כשרות. יש חדר כושר וסאונה לאורחים, וקבלה 24 שעות.</div>
+          <div class="text-sm text-gray-600 mt-1">14/02–21/02 (7 לילות)</div>
+          <div class="text-sm text-gray-600 mt-1">צ׳ק־אין: 15:00 | צ׳ק־אאוט: 11:00</div>
+          <div class="text-sm text-gray-600 mt-1">כתובת: <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Route de Meyrin 125, 1219 Châtelaine, Geneva<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+          <div class="text-sm text-gray-600 mt-1">טלפון: <span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+41 22 332 45 00<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span> | אימייל: <span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק אימייל ללוח">geneva@adina.eu<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+          <div class="text-sm text-gray-600 mt-2"><strong>הגעה מוקדמת:</strong> הנחיתה ב־09:25 והצ׳ק־אין מ־15:00. אפשר להשאיר את המזוודות בקבלה ולצאת לעיר. כניסה מוקדמת לחדר רק אם יש זמינות, ולפעמים בתשלום.</div>
+          <div class="text-sm text-gray-600 mt-1"><strong>תחבורה:</strong> חשמליות 14 ו־18 עוצרות ליד המלון (תחנת Avanchet, כ־2 דקות הליכה). חשמלית 18 מגיעה ישר ל־CERN לכיוון אחד ולמרכז העיר (Cornavin) לכיוון השני.</div>
+          <div class="text-sm text-gray-600 mt-1"><strong>מהשדה למלון:</strong> השדה במרחק 2.4 ק״מ בלבד. מונית – כ־20–25 פרנק (כ־4 דקות). באוטובוס – קו 10 עד Avanchets/Casaï, כ־25 דקות.</div>
+          <div class="text-sm text-gray-700 mt-2"><strong>🎫 כרטיס תחבורה חינם:</strong> אורחי המלון מקבלים את ה־Geneva Transport Card – נסיעה חופשית בכל החשמליות, האוטובוסים, הרכבות בתוך קנטון ז׳נבה והסירות הצהובות (Mouettes) לכל ימי השהייה. הכרטיס דיגיטלי ונשלח במייל לפני ההגעה – כדאי לבקש מהמלון לשלוח אותו לפני הטיסה.</div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
+      <h2 class="text-3xl font-bold text-cyan-700 mb-6 flex items-center">
+        <span class="ml-2">🚋</span> תחבורה וטיפים מעשיים
+      </h2>
+        <ul class="list-disc pr-6 space-y-2 text-lg">
+          <li><strong>תחבורה בעיר:</strong> עם כרטיס התחבורה של המלון לא צריך לקנות כרטיסים בתוך ז׳נבה. לטיולי יום מחוץ לקנטון – כרטיסים באפליקציית SBB</li>
+          <li><strong>כרטיס שווייץ (Swiss Travel Pass) לא משתלם לכם</strong> – הנסיעות בעיר כבר בחינם, וחלק מטיולי היום (שאמוני, אנסי) הם בצרפת. אם עושים שני טיולי יום בשווייץ ומעלה (מונטרה, גרוייר) – שווה לבדוק כרטיסי חיסכון (Saver) באפליקציה</li>
+          <li><strong>כרטיס חינם מהשדה:</strong> הכרטיס החינמי ממכונת אולם המזוודות כבר לא קיים</li>
+          <li><strong>מטבע:</strong> פרנק שווייצרי (CHF). אשראי ותשלום בטלפון מתקבלים כמעט בכל מקום</li>
+          <li><strong>טיפ:</strong> השירות כלול במחיר. מעגלים למעלה או משאירים 5–10% רק על שירות טוב</li>
+          <li><strong>חשמל:</strong> שקע מסוג J. מטענים דקים עם שני פינים נכנסים, תקע ישראלי עם שלושה פינים לא נכנס – צריך מתאם</li>
+          <li><strong>סים / eSIM:</strong> שווייץ לא באיחוד האירופי, וחבילות "אירופה" רבות לא כוללות אותה. לקנות חבילה שכתוב בה במפורש Switzerland</li>
+          <li><strong>חנויות:</strong> סגורות בימי ראשון (חוץ מתחנת הרכבת Cornavin והשדה). ביום חמישי פתוחות עד 21:00 – זה הערב הכי טוב לקניות</li>
+          <li><strong>מזג אוויר בפברואר:</strong> קר – בערך 5–6 מעלות ביום ומתחת לאפס בלילה, לפעמים שלג או גשם. השקיעה בסביבות 18:00. בהרים קר הרבה יותר – כפפות, כובע ומעיל חם</li>
+          <li><strong>מס עירוני:</strong> כ־4.25 פרנק לאדם ללילה, משולם במלון (ממנו ממומן כרטיס התחבורה)</li>
+        </ul>
+    </section>
+
+    <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
+      <h2 class="text-3xl font-bold text-cyan-700 mb-6 flex items-center">
+        <span class="ml-2">💡</span> אטרקציות בז׳נבה
+      </h2>
+      <div class="mb-5">
+        <h3 class="text-xl font-semibold mb-2">💧 הג׳ט ד׳או ושפת האגם</h3>
+        <ul class="list-disc pr-6 space-y-2 text-lg">
+          <li><strong>ג׳ט ד׳או (Jet d'Eau)</strong> — מזרקת המים הענקית של ז׳נבה, 140 מטר גובה. בחורף פועלת בדרך כלל בערך 10:00–16:00, ונעצרת ברוח חזקה או בקרה. אפשר ללכת על המזח עד ממש מתחתיה (נרטבים!). בחינם <span class="block text-base text-gray-600 mt-1">📍 <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Quai Gustave-Ador, Geneva<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></span></li>
+          <li><strong>הגן האנגלי (Jardin Anglais)</strong> ו<strong>שעון הפרחים</strong> — ממש ליד הג׳ט ד׳או, בתחילת טיילת האגם <span class="block text-base text-gray-600 mt-1">📍 <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Jardin Anglais, Quai du Général-Guisan, Geneva<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></span></li>
+          <li><strong>טיילת האגם (Quai du Mont-Blanc ו־Quai Wilson)</strong> — הליכה יפה לאורך האגם עם נוף להרים. מתאים גם לשבת</li>
+          <li><strong>הסירות הצהובות (Mouettes)</strong> — מעבורות קטנות שחוצות את האגם כל היום, כלולות בכרטיס התחבורה. שייט קצר ושווה עם נוף לג׳ט ד׳או</li>
+          <li><strong>בני פאקי (Bains des Pâquis)</strong> — מרחצאות עממיים על מזח באגם. בחורף יש סאונה וחמאם (כ־20 פרנק, ביום שני זול יותר), ובימי שלישי רק לנשים <span class="block text-base text-gray-600 mt-1">📍 <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Quai du Mont-Blanc 30, Geneva<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></span></li>
+        </ul>
+      </div>
+      <div class="mb-5">
+        <h3 class="text-xl font-semibold mb-2">⛪ העיר העתיקה</h3>
+        <ul class="list-disc pr-6 space-y-2 text-lg">
+          <li><strong>קתדרלת סן פייר (Cathédrale Saint-Pierre)</strong> — בלב העיר העתיקה. העלייה למגדלים נותנת את התצפית הכי טובה על העיר והאגם (כ־7 פרנק). שני–שבת 10:00–17:30, ראשון 12:00–17:30 <span class="block text-base text-gray-600 mt-1">📍 <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Cour de Saint-Pierre, Geneva<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></span></li>
+          <li><strong>חומת הרפורמציה ופארק הבסטיון</strong> — פסלי ענק של מנהיגי הרפורמציה בפארק יפה למרגלות העיר העתיקה. בחינם, פתוח תמיד <span class="block text-base text-gray-600 mt-1">📍 <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Promenade des Bastions 1, Geneva<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></span></li>
+          <li><strong>הסמטאות של העיר העתיקה</strong> — Place du Bourg-de-Four (הכיכר העתיקה בעיר) וה־Grand-Rue, עם בתי קפה וחנויות עתיקות</li>
+          <li><strong>קרוז׳ (Carouge)</strong> — רובע קטן ויפה בסגנון איטלקי, עם גלריות, חנויות מעצבים ובתי קפה. השוק בימי רביעי בבוקר. חשמלית 12 עד Carouge-Marché <span class="block text-base text-gray-600 mt-1">📍 <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Place du Marché, Carouge<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></span></li>
+        </ul>
+      </div>
+      <div class="mb-5">
+        <h3 class="text-xl font-semibold mb-2">🌍 האו״ם, CERN ומוזיאונים</h3>
+        <ul class="list-disc pr-6 space-y-2 text-lg">
+          <li><strong>CERN Science Gateway</strong> — מרכז המבקרים של מעבדת החלקיקים הגדולה בעולם: תערוכות אינטראקטיביות ומבנה מרשים. בחינם, שלישי–ראשון 9:00–17:00, <strong>סגור בימי שני</strong>. קרוב מאוד למלון – חשמלית 18 עד התחנה האחרונה (CERN) <span class="block text-base text-gray-600 mt-1">📍 <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Esplanade des Particules 1, Meyrin<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></span></li>
+          <li><strong>ארמון האומות – סיור באו״ם (Palais des Nations)</strong> — סיור מודרך של כשעה בבניין האו״ם. בחורף רק בימי שני–שישי, כ־25 פרנק. <strong>חובה להזמין מראש באתר ungeneva.org</strong> (נגמר הרבה זמן מראש), להביא דרכון ולהגיע חצי שעה לפני. הבניין בשיפוץ, כך שחלק מהאולמות עשויים להיות סגורים <span class="block text-base text-gray-600 mt-1">📍 <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Palais des Nations, Avenue de la Paix 8-14, Geneva<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></span></li>
+          <li><strong>הכיסא השבור (Broken Chair)</strong> — פסל ענק של כיסא עם רגל שבורה מול האו״ם, נגד מוקשים. בחינם <span class="block text-base text-gray-600 mt-1">📍 <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Place des Nations, Geneva<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></span></li>
+          <li><strong>מוזיאון פטק פיליפ</strong> — מוזיאון השעונים הכי יפה בעולם, לחובבי שעונים. שלישי–שישי 14:00–18:00, כ־10 פרנק. סגור בימי שני <span class="block text-base text-gray-600 mt-1">📍 <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Rue des Vieux-Grenadiers 7, Geneva<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></span></li>
+          <li><strong>תערוכה במוזיאון ראת (Musée Rath)</strong> — תערוכת אמנות עכשווית מאוסף סנדרטו רה רבאודנגו (כולל מאוריציו קטלאן), פתוחה בכל תקופת הטיול <span class="block text-base text-gray-600 mt-1">📍 <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Place de Neuve 1, Geneva<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
+      <h2 class="text-3xl font-bold text-cyan-700 mb-6 flex items-center">
+        <span class="ml-2">🎭</span> מה קורה בתאריכים שלכם
+      </h2>
+        <ul class="list-disc pr-6 space-y-2 text-lg">
+          <li><strong>פסטיבל אנטיז׳ל (Antigel)</strong> — פסטיבל מוזיקה ומחול בכל רחבי ז׳נבה, 28 בינואר עד 21 בפברואר 2027 – כלומר בכל ימי הטיול. התוכנייה המלאה באתר antigel.ch</li>
+          <li><strong>הקרנבל הוונציאני באנסי</strong> — תהלוכות של דמויות במסכות ובתלבושות ונציאניות לאורך התעלות של אנסי, 19–21 בפברואר 2027, בחינם. מתאים ליום שישי בבוקר (חוזרים לפני שבת), או ליום ראשון לפני הטיסה</li>
+          <li><strong>חופשות סקי:</strong> כל השבוע הוא חופשת חורף בבתי הספר בז׳נבה ובצרפת – אתרי הסקי, שאמוני ואנסי יהיו עמוסים. כדאי לצאת מוקדם ולקנות כרטיסים מראש באינטרנט</li>
+          <li>פסטיבל האורות Geneva Lux מסתיים ב־31/01, ותערוכת הרכב של ז׳נבה כבר לא מתקיימת</li>
+        </ul>
+    </section>
+
+    <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
+      <h2 class="text-3xl font-bold text-cyan-700 mb-6 flex items-center">
+        <span class="ml-2">🚆</span> טיולי יום
+      </h2>
+      <div class="mb-5">
+        <h3 class="text-xl font-semibold mb-2">🏔️ שאמוני והאגוי די מידי (צרפת)</h3>
+        <ul class="list-disc pr-6 space-y-2 text-lg">
+          <li><strong>הטיול הכי מרשים מז׳נבה.</strong> רכבל ה־Aiguille du Midi עולה לגובה 3,842 מטר, מול הר מון בלאן – נוף של קרחונים ופסגות. פתוח כל יום בחורף 8:10–16:30 (עלייה אחרונה ב־15:00), כ־83 אירו הלוך-חזור</li>
+          <li>הגעה: אוטובוס ישיר (FlixBus ודומיו) כשעה ורבע, או רכבת Léman Express עם החלפה, כשעתיים וחצי</li>
+          <li>לעשות רק ביום בהיר – בעננים לא רואים כלום מלמעלה. למעלה קר מאוד (מינוס 15 ויותר)</li>
+          <li>חובה דרכון. אתר סקי גדול למי שרוצה לגלוש</li>
+        </ul>
+      </div>
+      <div class="mb-5">
+        <h3 class="text-xl font-semibold mb-2">🏰 מונטרה וטירת שיון</h3>
+        <ul class="list-disc pr-6 space-y-2 text-lg">
+          <li>רכבת ישירה למונטרה, כשעה וקצת, לאורך האגם. טיילת יפה עם פסל פרדי מרקורי</li>
+          <li><strong>טירת שיון (Château de Chillon)</strong> — טירה מימי הביניים על סלע בתוך האגם, מהאתרים המפורסמים בשווייץ. בחורף כל יום 10:00–17:00 (כניסה אחרונה 16:00), כ־13.5 פרנק. תחנת רכבת Veytaux-Chillon ממש ליד <span class="block text-base text-gray-600 mt-1">📍 <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Avenue de Chillon 21, Veytaux<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></span></li>
+        </ul>
+      </div>
+      <div class="mb-5">
+        <h3 class="text-xl font-semibold mb-2">🧀 גרוייר ומפעל השוקולד של קאייה</h3>
+        <ul class="list-disc pr-6 space-y-2 text-lg">
+          <li>כשעתיים ברכבת. מתאים לשילוב של שני המקומות ביום אחד</li>
+          <li><strong>מייזון קאייה (Maison Cailler)</strong> — מפעל השוקולד הוותיק של שווייץ, עם סיור וטעימות. כל יום 10:00–17:00, כ־17 פרנק. חובה להזמין מראש – יש תורים ארוכים. 3 דקות הליכה מתחנת Broc-Chocolaterie. הטעימות במקום לא בהשגחת כשרות <span class="block text-base text-gray-600 mt-1">📍 <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Rue Jules Bellet 7, Broc<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></span></li>
+          <li><strong>העיירה גרוייר והטירה</strong> — עיירה מימי הביניים על גבעה, עם טירה ונוף להרים. הטירה פתוחה כל יום 10:00–17:00</li>
+        </ul>
+      </div>
+      <div class="mb-5">
+        <h3 class="text-xl font-semibold mb-2">🦢 אנסי (צרפת)</h3>
+        <ul class="list-disc pr-6 space-y-2 text-lg">
+          <li>כשעה באוטובוס ישיר. "ונציה של האלפים": עיר עתיקה עם תעלות, ואגם צלול בצבע טורקיז</li>
+          <li>בימים 19–21/02 מתקיים בה הקרנבל הוונציאני (ראו למעלה)</li>
+          <li>חובה דרכון</li>
+        </ul>
+      </div>
+      <div class="mb-5">
+        <h3 class="text-xl font-semibold mb-2">⛷️ סקי ושלג</h3>
+        <ul class="list-disc pr-6 space-y-2 text-lg">
+          <li><strong>לה רוס (Les Rousses), הרי היורה</strong> — האתר הקרוב והקל, מתאים למתחילים. רכבת לניון ומשם רכבת הרים קטנה, כשעתיים</li>
+          <li><strong>וילאר (Villars-Gryon)</strong> — אתר שווייצרי משפחתי, כשעתיים ברכבת. עם Snow'n'Rail של SBB יש הנחה על רכבת + סקי</li>
+          <li><strong>שאמפרי (Champéry, Portes du Soleil)</strong> — אחד מאזורי הסקי הגדולים באירופה, כשעתיים וחצי ברכבת</li>
+          <li><strong>הסאלב (Mont Salève)</strong> — "ההר של ז׳נבה", רכבל קצר מצד צרפת עם תצפית על כל העיר והאגם. בחורף שעבר פעל ברביעי, שישי, שבת וראשון 9:00–16:45 – מתאים לרביעי או לשישי בבוקר. חובה דרכון</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
+      <h2 class="text-3xl font-bold text-cyan-700 mb-6 flex items-center">
+        <span class="ml-2">🍽️</span> אוכל כשר
+      </h2>
+      <div class="p-3 bg-red-50 border-l-4 border-red-500 text-red-800 rounded-md font-semibold mb-4">רוב המקומות הכשרים בז׳נבה נמצאים בשכונות Eaux-Vives, Malagnou ו־Champel – רחוק מהמלון (כחצי שעה בחשמלית). המלון עם מטבחון, אז הכי נוח לקנות מצרכים ולבשל, ולהזמין אוכל מוכן.</div>
+      <div class="mb-5">
+        <h3 class="text-xl font-semibold mb-2">🍽️ מסעדות</h3>
+        <div class="space-y-3">
+          <div class="p-3 bg-gray-50 rounded-lg shadow-sm">
+            <div class="font-semibold">Le Jardin – המסעדה של הקהילה היהודית (CIG) – בשרית</div>
+            <div class="text-sm text-gray-600 mt-1">בהשגחת הרבנות של ז׳נבה. שני–חמישי צהריים 12:00–14:00, שלישי וחמישי גם ערב 19:00–21:30, שישי 12:00–13:00. סגורה בשבת וראשון</div>
+            <div class="text-sm text-gray-600 mt-1">יש גם טייק אוויי וקייטרינג לשבת, וחלות לשבת בהזמנה מראש</div>
+            <div class="text-sm text-gray-600 mt-1">כתובת: <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Avenue Dumas 21, 1206 Geneva<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+            <div class="text-sm text-gray-600 mt-1">טלפון: <span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+41 22 317 89 10<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+          </div>
+          <div class="p-3 bg-gray-50 rounded-lg shadow-sm">
+            <div class="font-semibold">מוישי פלאפל (Moishi Falafel) – בשרית</div>
+            <div class="text-sm text-gray-600 mt-1">פלאפל, שווארמה ואוכל ישראלי, בהשגחת חב״ד. ראשון–חמישי 11:00–21:30, שישי עד 15:30. בעיקר טייק אוויי. פתוח ביום ראשון – מתאים ליום הנחיתה</div>
+            <div class="text-sm text-gray-600 mt-1">כתובת: <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Route de Malagnou 27, 1208 Geneva<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+          </div>
+          <div class="p-3 bg-gray-50 rounded-lg shadow-sm">
+            <div class="font-semibold">Ketori – סושי ואוכל יפני</div>
+            <div class="text-sm text-gray-600 mt-1">בהשגחת הקהילה היהודית (CIG). יש גם משלוחים וטייק אוויי</div>
+            <div class="text-sm text-gray-600 mt-1">כתובת: <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Avenue Krieg 5, 1208 Geneva<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+          </div>
+          <div class="p-3 bg-gray-50 rounded-lg shadow-sm">
+            <div class="font-semibold">L'angolo della Pizza – חלבית</div>
+            <div class="text-sm text-gray-600 mt-1">פיצה, חלב ישראל, בהשגחת הקהילה היהודית. טייק אוויי ומשלוחים</div>
+            <div class="text-sm text-gray-600 mt-1">כתובת: <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Chemin du Pont-de-Ville 24, 1224 Chêne-Bougeries<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mb-5">
+        <h3 class="text-xl font-semibold mb-2">🚚 משלוחים ואוכל מוכן לשבת</h3>
+        <div class="space-y-3">
+          <div class="p-3 bg-gray-50 rounded-lg shadow-sm">
+            <div class="font-semibold">Neiss Food – קייטרינג ישראלי</div>
+            <div class="text-sm text-gray-600 mt-1">בהשגחת מחזיקי הדת ז׳נבה. משלוחים (גם דרך Just Eat) ותפריט ארוחות שבת. האפשרות הכי טובה להזמין אוכל לשבת למלון – לוודא מראש שהם מגיעים לכתובת</div>
+            <div class="text-sm text-gray-600 mt-1">אתר: <a href="https://www.neissfood.ch/" target="_blank" rel="noopener" class="text-blue-700 hover:underline">neissfood.ch</a></div>
+          </div>
+          <div class="p-3 bg-gray-50 rounded-lg shadow-sm">
+            <div class="font-semibold">Geneva Kosher Food</div>
+            <div class="text-sm text-gray-600 mt-1">ברשימת הכשרות של הקהילה היהודית</div>
+            <div class="text-sm text-gray-600 mt-1">טלפון: <span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+41 78 888 77 90<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mb-5">
+        <h3 class="text-xl font-semibold mb-2">🛒 קניות כשרות</h3>
+        <ul class="list-disc pr-6 space-y-2 text-lg">
+          <li><strong>Coop Vernier-Blandonnet</strong> — הסניף עם מדף כשר הכי קרוב למלון (תחנה אחת-שתיים בחשמלית). יש מדפים כשרים גם ב־Coop Champel וב־Coop Rhône-Fusterie</li>
+          <li><strong>האטליז הכשר של הקהילה</strong> — באותו בניין של Le Jardin <span class="block text-base text-gray-600 mt-1">📍 <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Avenue Dumas 21, 1206 Geneva<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></span></li>
+          <li><strong>Cacher&amp;chik</strong> — מכולת ובשר כשר, בהשגחת בד״ץ <span class="block text-base text-gray-600 mt-1">📍 <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Route de Malagnou 25, 1208 Geneva<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></span></li>
+          <li><strong>Negev Desert</strong> — יין כשר ומוצרים ישראליים <span class="block text-base text-gray-600 mt-1">📍 <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Rue Charles-Giron 27, 1203 Geneva<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></span></li>
+          <li>באפליקציה <strong>Swiss Kosher</strong> יש רשימה של מוצרים כשרים בסופרמרקטים הרגילים</li>
+          <li>החנויות סגורות בימי ראשון – ביום הנחיתה לא תמצאו סופר פתוח בעיר. כדאי להביא מהארץ אוכל ליום הראשון</li>
+        </ul>
+      </div>
+      <div class="mb-5">
+        <h3 class="text-xl font-semibold mb-2">🏔️ בטיולי היום</h3>
+        <ul class="list-disc pr-6 space-y-2 text-lg">
+          <li>בשאמוני, אנסי, מונטרה ואתרי הסקי אין מסעדות כשרות – לקחת אוכל מהמלון</li>
+          <li>בלוזאן יש מסעדה כשרה במרכז הקהילה (CILV, Avenue Georgette 3), בצהריים בימי חול</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
+      <h2 class="text-3xl font-bold text-cyan-700 mb-6 flex items-center">
+        <span class="ml-2">🕯️</span> שבת בז׳נבה
+      </h2>
+        <ul class="list-disc pr-6 space-y-2 text-lg">
+          <li><strong>זמני שבת (בערך):</strong> הדלקת נרות ביום שישי 19/02 בסביבות 17:49, צאת השבת ביום שבת 20/02 בסביבות 18:53. לוודא את הזמנים המדויקים באתר chabad.org לפני השבת</li>
+          <li><strong>המלון רחוק מבתי הכנסת:</strong> בית הכנסת הקרוב ביותר, Beth Yaacov, במרחק כ־4.5 ק״מ (כשעה הליכה לכל כיוון). חב״ד ושאר בתי הכנסת רחוקים עוד יותר. הכי נוח לעשות שבת במלון, עם אוכל שמזמינים או קונים מראש</li>
+          <li><strong>אין עירוב בז׳נבה</strong> – לקחת את זה בחשבון</li>
+          <li><strong>אוכל לשבת:</strong> Le Jardin נסגרת ביום שישי בסביבות 13:00 – לאסוף לפני. אפשרות נוספת: משלוח מ־Neiss Food. כדאי לסגור עד יום רביעי</li>
+        </ul>
+      <div class="mb-5">
+        <h3 class="text-xl font-semibold mb-2">🕍 חב״ד ובתי כנסת</h3>
+        <div class="space-y-3">
+          <div class="p-3 bg-gray-50 rounded-lg shadow-sm">
+            <div class="font-semibold">בית חב״ד ז׳נבה – הרב מנחם מענדל פבזנר</div>
+            <div class="text-sm text-gray-600 mt-1">לבירור על ארוחות שבת ותפילות – ליצור קשר מראש</div>
+            <div class="text-sm text-gray-600 mt-1">כתובת: <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Avenue Théodore-Weber 12, 1208 Geneva<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+            <div class="text-sm text-gray-600 mt-1">טלפון: <span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+41 22 860 86 13<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+          </div>
+          <div class="p-3 bg-gray-50 rounded-lg shadow-sm">
+            <div class="font-semibold">בית הכנסת הגדול Beth Yaacov (אשכנזי)</div>
+            <div class="text-sm text-gray-600 mt-1">בית הכנסת המרכזי של הקהילה, הקרוב ביותר למלון</div>
+            <div class="text-sm text-gray-600 mt-1">כתובת: <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Place de la Synagogue 11, 1204 Geneva<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+            <div class="text-sm text-gray-600 mt-1">טלפון הקהילה: <span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+41 22 317 89 00<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+          </div>
+          <div class="p-3 bg-gray-50 rounded-lg shadow-sm">
+            <div class="font-semibold">Hekhal Haness (ספרדי)</div>
+            <div class="text-sm text-gray-600 mt-1">כתובת: <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Route de Malagnou 54 ter, 1208 Geneva<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
+      <h2 class="text-3xl font-bold text-cyan-700 mb-6 flex items-center">
+        <span class="ml-2">🛍️</span> קניות ושוקולד
+      </h2>
+        <ul class="list-disc pr-6 space-y-2 text-lg">
+          <li><strong>Rue du Rhône</strong> — רחוב הקניות היוקרתי של ז׳נבה: שעונים, תכשיטים ומותגים</li>
+          <li><strong>Favarger</strong> — שוקולד שווייצרי מסורתי <span class="block text-base text-gray-600 mt-1">📍 <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Quai des Bergues 19, Geneva<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></span></li>
+          <li><strong>Auer</strong> — שוקולטייר ותיק, מפורסם בפרלינים <span class="block text-base text-gray-600 mt-1">📍 <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Rue de Rive 4, Geneva<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></span></li>
+          <li><strong>Rohr</strong> — מפורסם ב"אבני המדרכה" (Pavés) מסורתיים של ז׳נבה <span class="block text-base text-gray-600 mt-1">📍 <span class="copyable" role="button" tabindex="0" aria-label="העתק כתובת ללוח">Place du Molard 3, Geneva<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></span></li>
+          <li>שוקולד ומזכרות זולים יותר בסופרמרקטים Coop ו־Migros. לבדוק סימון כשרות באפליקציה Swiss Kosher</li>
+          <li>החנויות פתוחות שני–שישי עד 19:00, חמישי עד 21:00, שבת עד בסביבות 18:00, וסגורות בימי ראשון</li>
+        </ul>
+    </section>
+
+    <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
+      <h2 class="text-3xl font-bold text-cyan-700 mb-6 flex items-center">
+        <span class="ml-2">📞</span> טלפונים חשובים
+      </h2>
+      <div class="overflow-x-auto mt-2">
+          <table class="min-w-full text-right text-sm">
+            <thead>
+              <tr class="bg-gray-100"><th class="px-3 py-2">גורם</th><th class="px-3 py-2">טלפון</th></tr>
+            </thead>
+            <tbody>
+              <tr class="border-t"><td class="px-3 py-2">הודיה אוריאן – H.O Travel</td><td class="px-3 py-2"><span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+972-54-879-2582<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td></tr>
+              <tr class="border-t"><td class="px-3 py-2">Adina Apartment Hotel Geneva</td><td class="px-3 py-2"><span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+41 22 332 45 00<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td></tr>
+              <tr class="border-t"><td class="px-3 py-2">בית חב״ד ז׳נבה</td><td class="px-3 py-2"><span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+41 22 860 86 13<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td></tr>
+              <tr class="border-t"><td class="px-3 py-2">הקהילה היהודית בז׳נבה (CIG)</td><td class="px-3 py-2"><span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+41 22 317 89 00<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td></tr>
+              <tr class="border-t"><td class="px-3 py-2">שגרירות ישראל בברן</td><td class="px-3 py-2"><span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+41 31 356 35 00<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td></tr>
+              <tr class="border-t"><td class="px-3 py-2">חדר המצב של משרד החוץ (24/7)</td><td class="px-3 py-2"><span class="copyable" dir="ltr" role="button" tabindex="0" aria-label="העתק טלפון ללוח">+972-2-5303155<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></td></tr>
+              <tr class="border-t"><td class="px-3 py-2">חירום כללי</td><td class="px-3 py-2">112</td></tr>
+              <tr class="border-t"><td class="px-3 py-2">משטרה / מכבי אש / אמבולנס</td><td class="px-3 py-2">117 / 118 / 144</td></tr>
+            </tbody>
+          </table>
+        </div>
+    </section>
+  </main>
+  </div>
+  <footer class="text-center text-sm text-gray-600 py-6 px-4">
+    <a href="accessibility-statement.html" class="underline hover:text-cyan-700">הצהרת נגישות</a>
+    <span class="mx-2">•</span>
+    <span>הודיה אוריאן טרוול</span>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const KIT_EXPIRY = new Date('2027-02-23T00:00:00+02:00');
+      // Offline: save the kit in the browser until KIT_EXPIRY (shared /sw.js at the site root)
+      (function setupOffline() {
+        if (!('serviceWorker' in navigator)) return;
+        if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
+        const m = location.pathname.match(/\/(kit_[A-Za-z0-9]+)/);
+        if (!m) return;
+        const kit = m[1].toLowerCase();
+        const expired = new Date() >= KIT_EXPIRY;
+        navigator.serviceWorker.register('/sw.js', { scope: '/' }).then(() => navigator.serviceWorker.ready).then((reg) => {
+          if (!reg.active) return;
+          if (expired) { reg.active.postMessage({ type: 'ho-purge-kit', kit: kit }); return; }
+          const urls = new Set([location.href.split('#')[0], new URL('bkg.jpg', location.href).href]);
+          document.querySelectorAll('img[src], script[src]').forEach((el) => urls.add(el.src));
+          document.querySelectorAll('link[rel="stylesheet"][href]').forEach((el) => urls.add(el.href));
+          document.querySelectorAll('a[href]').forEach((a) => {
+            const u = new URL(a.href, location.href);
+            if (u.origin === location.origin && u.pathname.toLowerCase().startsWith('/' + kit + '/')) urls.add(u.href.split('#')[0]);
+          });
+          document.querySelectorAll('style').forEach((st) => {
+            (st.textContent.match(/url\(\s*['"]?https:\/\/[^'")\s]+/g) || []).forEach((u) => urls.add(u.replace(/^url\(\s*['"]?/, '')));
+          });
+          navigator.serviceWorker.addEventListener('message', (e) => {
+            const d = e.data || {};
+            if (d.type !== 'ho-kit-cached' || d.kit !== kit || !d.saved) return;
+            let shown = false;
+            try { shown = localStorage.getItem('hoOffline_' + kit) === '1'; localStorage.setItem('hoOffline_' + kit, '1'); } catch (err) {}
+            const toast = document.getElementById('copyToast');
+            if (shown || !toast) return;
+            toast.textContent = '✓ הקיט נשמר במכשיר וזמין גם בלי אינטרנט';
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 4000);
+          });
+          const images = Array.from(document.querySelectorAll('img[src]')).map((el) => el.src).filter((u) => !u.startsWith(location.origin));
+          reg.active.postMessage({ type: 'ho-cache-kit', kit: kit, expiry: KIT_EXPIRY.toISOString(), urls: Array.from(urls), images: images });
+        }).catch(() => {});
+      })();
+      // Always open the kit from the top (no restored or mid-loading scroll position)
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      document.documentElement.style.overflow = 'hidden';
+      const loadingScreen = document.getElementById('loadingScreen');
+      const loadingLogo = document.getElementById('loadingLogo');
+      const loadingPlane = document.getElementById('loadingPlane');
+      const mainContent = document.getElementById('mainContent');
+      const headerLogo = document.querySelector('.logo-container');
+      const aiDisclaimerOverlay = document.getElementById('aiDisclaimerOverlay');
+      const aiDisclaimerConfirm = document.getElementById('aiDisclaimerConfirm');
+
+      aiDisclaimerConfirm.addEventListener('click', () => {
+        aiDisclaimerOverlay.classList.remove('visible');
+      });
+
+      // Generate random loading duration between 2-7 seconds
+      const loadingDuration = Math.random() * 5000 + 2000; // 2000-7000ms
+
+      // Set CSS variable for plane animation
+      loadingPlane.style.setProperty('--loading-duration', loadingDuration + 'ms');
+
+      // Start loading
+      setTimeout(() => {
+        // Start logo animation to header position
+        loadingLogo.classList.add('animating');
+
+        // Hide loading screen with 0.5s fade during animation
+        setTimeout(() => {
+          loadingScreen.classList.add('hidden');
+        }, 700); // Hide loading screen 0.5s before animation completes
+
+        // Show main content after animation completes
+        setTimeout(() => {
+          if (new Date() >= KIT_EXPIRY) {
+            let agentAccess = false;
+            try { agentAccess = localStorage.getItem('hoTravelAgent') === '1'; } catch (e) {}
+            if (!agentAccess) {
+              window.location.replace('../thank-you.html');
+              return;
+            }
+          }
+          document.documentElement.style.overflow = '';
+          window.scrollTo(0, 0);
+          mainContent.classList.add('visible');
+          aiDisclaimerOverlay.classList.add('visible');
+
+          // Show the header logo after the animated logo reaches its position
+          setTimeout(() => {
+            headerLogo.classList.add('visible');
+            // Hide the loading logo with fade effect after header logo appears
+            setTimeout(() => {
+              loadingLogo.classList.add('fade-out');
+            }, 200);
+          }, 300);
+        }, 1200); // Match the logo animation duration
+      }, loadingDuration);
+    });
+  </script>
+  <div id="galLightbox" role="dialog" aria-modal="true" aria-label="תמונה מוגדלת"><button type="button" aria-label="סגירה">×</button><img alt="" /></div>
+  <script>
+  (function () {
+    var lb = document.getElementById('galLightbox');
+    var lbImg = lb.querySelector('img');
+    var lastFocus = null;
+    function closeLb() { lb.classList.remove('open'); lbImg.removeAttribute('src'); if (lastFocus) lastFocus.focus(); }
+    lb.addEventListener('click', closeLb);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
+    document.querySelectorAll('.hotel-gallery-btn').forEach(function (btn) {
+      var gal = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!gal || !gal.querySelector('img')) { btn.remove(); if (gal) gal.remove(); return; }
+      btn.addEventListener('click', function () {
+        var open = gal.hidden;
+        gal.hidden = !open;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.querySelector('.lbl').textContent = open ? 'הסתרת התמונות' : 'תמונות נוספות';
+      });
+      gal.querySelectorAll('img').forEach(function (img) {
+        img.setAttribute('tabindex', '0');
+        function show() { lastFocus = img; lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open'); lb.querySelector('button').focus(); }
+        img.addEventListener('click', show);
+        img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } });
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
