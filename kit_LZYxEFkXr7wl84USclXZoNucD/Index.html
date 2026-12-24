@@ -792,21 +792,9 @@
       </h2>
       <p class="text-lg mb-3">שבוע בז׳נבה, 14 עד 21 בפברואר 2027: אגם ענק עם נוף להרים, עיר עתיקה ציורית, טיולי יום לפסגות מושלגות ולעיירות על האגם, ושבת בז׳נבה.</p>
       <h3 class="text-xl font-semibold mb-2">נוסעת</h3>
-      <ul class="list-disc pr-6 space-y-1 text-lg mb-4">
+      <ul class="list-disc pr-6 space-y-1 text-lg">
         <li><strong>אסתר בכר</strong></li>
       </ul>
-      <div class="overflow-x-auto mt-2">
-          <table class="min-w-full text-right text-sm">
-            <thead>
-              <tr class="bg-gray-100"><th class="px-3 py-2">תאריכים</th><th class="px-3 py-2">יעד</th><th class="px-3 py-2">לינה</th><th class="px-3 py-2">לילות</th></tr>
-            </thead>
-            <tbody>
-              <tr class="border-t"><td class="px-3 py-2">14/02</td><td class="px-3 py-2">טיסה תל אביב ← ז׳נבה</td><td class="px-3 py-2">–</td><td class="px-3 py-2">–</td></tr>
-              <tr class="border-t"><td class="px-3 py-2">14/02–21/02</td><td class="px-3 py-2">ז׳נבה, שווייץ</td><td class="px-3 py-2">Adina Apartment Hotel Geneva</td><td class="px-3 py-2">7</td></tr>
-              <tr class="border-t"><td class="px-3 py-2">21/02</td><td class="px-3 py-2">טיסה ז׳נבה ← תל אביב</td><td class="px-3 py-2">–</td><td class="px-3 py-2">–</td></tr>
-            </tbody>
-          </table>
-        </div>
     </section>
 
     <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
@@ -831,6 +819,7 @@
             </tbody>
           </table>
         </div>
+        <div class="table-scroll-hint" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
     </section>
 
     <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
@@ -849,6 +838,7 @@
             </tbody>
           </table>
         </div>
+        <div class="table-scroll-hint" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
       <div class="overflow-x-auto mt-2">
           <table class="min-w-full text-right text-sm">
             <thead>
@@ -859,6 +849,7 @@
             </tbody>
           </table>
         </div>
+        <div class="table-scroll-hint" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
       <div class="mt-3 p-3 bg-gray-50 rounded-lg">
         <div class="font-semibold">כבודה</div>
         <div class="text-sm text-gray-600">מזוודה אחת לבדיקה בכל כיוון (מחלקת Economy Classic), ועוד תיק עלייה למטוס.</div>
@@ -1171,6 +1162,7 @@
             </tbody>
           </table>
         </div>
+        <div class="table-scroll-hint" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
     </section>
 
     <section class="bg-white p-6 md:p-8 mb-6 rounded-xl shadow-lg animate-fadeIn">
@@ -1314,5 +1306,22 @@
     });
   })();
   </script>
+
+    <script>
+      (function () {
+        function updateTableHints() {
+          document.querySelectorAll('.table-scroll-hint').forEach(function (h) {
+            var w = h.previousElementSibling;
+            var scrolls = w && w.classList.contains('overflow-x-auto') && w.scrollWidth > w.clientWidth + 2;
+            h.style.visibility = scrolls ? '' : 'hidden';
+            h.style.height = scrolls ? '' : '0';
+            h.style.minHeight = scrolls ? '' : '0';
+          });
+        }
+        window.addEventListener('load', updateTableHints);
+        window.addEventListener('resize', updateTableHints);
+        setTimeout(updateTableHints, 1500);
+      })();
+    </script>
 </body>
 </html>
